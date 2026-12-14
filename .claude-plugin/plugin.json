@@ -1,0 +1,6 @@
+{
+  "name": "sdd-flow",
+  "version": "1.0.0",
+  "description": "Spec-Driven Development para el equipo dev de Sioma: spec, plan, aprobación, tests, revisión y cierre, disparado con prefijos SDD-*.",
+  "author": { "name": "Javi MN" }
+}

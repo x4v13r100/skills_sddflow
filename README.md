@@ -1,16 +1,41 @@
 # skills
 
-Respaldo de mis skills de Claude Code.
+Plugin de Claude Code con la skill `sdd-flow` (Spec-Driven Development) para el equipo dev de Sioma.
 
 ## Contenido
 
 ```
 skills/
-├── README.md
-└── sdd-flow/
-    ├── SKILL.md                  # La skill: el flujo SDD completo
-    └── Plantillas-SDD-Flow.md    # Plantillas de spec por tipo de trabajo
+├── .claude-plugin/
+│   ├── plugin.json               # Manifiesto del plugin
+│   └── marketplace.json          # Catálogo para instalarlo con /plugin
+├── skills/sdd-flow/
+│   ├── SKILL.md                  # La skill: el flujo SDD completo
+│   └── references/plantillas.md  # Plantillas de spec, una sección por tipo (se lee solo la del prefijo activo)
+└── README.md
 ```
+
+## Instalación
+
+Requisitos: acceso de lectura a este repo en GitHub (y `git` autenticado si es privado).
+
+```
+/plugin marketplace add x4v13r100/skills
+/plugin install sdd-flow@sioma-dev
+```
+
+Para recibir cambios: `/plugin marketplace update sioma-dev`.
+
+Plugins que el flujo usa (si faltan, la Etapa 0 avisa y esas etapas quedan en modo respaldo):
+
+```bash
+claude plugin marketplace add Sioma-app/sioma-claude-plugins
+claude plugin install sioma@sioma     # skills git y tests (convenciones Git, Etapa 8)
+```
+
+Además: el plugin `ponytail` (revisiones de sobreingeniería) y `gh` autenticado (`SDD-revision`).
+
+Si antes copiaste la skill a mano en `~/.claude/skills/sdd-flow/`, bórrala para no tenerla duplicada.
 
 ## sdd-flow
 
@@ -25,6 +50,7 @@ Aplica Spec-Driven Development. Se activa **solo** si el mensaje empieza con uno
 | `SDD-optimizacion:` | Mejora de rendimiento sin cambiar comportamiento |
 | `SDD-tests:` | Cobertura de tests para código sin tests |
 | `SDD-investigacion:` | Spike técnico, sin comprometerse a implementar |
+| `SDD-revision:` | Atender un comentario o revisión nueva de un PR (QA, code review) |
 
 Palabras sueltas como "agregar" o "arreglar" sin el prefijo no activan el flujo.
 
@@ -32,8 +58,8 @@ Palabras sueltas como "agregar" o "arreglar" sin el prefijo no activan el flujo.
 
 | Etapa | Qué hace |
 |---|---|
-| 0. Continuidad | Revisa proyectos anteriores relacionados |
-| 1. Spec | Lee o crea la spec según el tipo (usa `Plantillas-SDD-Flow.md`) |
+| 0. Requisitos y continuidad | Avisa qué plugins faltan y revisa proyectos anteriores relacionados |
+| 1. Spec | Lee o crea la spec según el tipo (usa `references/plantillas.md`) |
 | 2. Arquitectura | Define la arquitectura simple antes del plan |
 | 3. Plan | Propone el plan, sin implementar |
 | 4. Aprobación | Espera el visto bueno |
@@ -43,29 +69,54 @@ Palabras sueltas como "agregar" o "arreglar" sin el prefijo no activan el flujo.
 | **8. Validación de tests (sioma-tests)** | **Obligatoria.** Audita los tests contra el estándar de Sioma y los verifica por mutación |
 | 9. Revisión | `/ponytail-review` y `/code-review` |
 | 10. Documentación | Docs, Swagger, entrega al front y descripción del PR |
-| 11. Checkpoint | `/ponytail-debt`, `.gitignore` y `docs/CIERRE-PROYECTO-XX.md` |
-| Paso final | Pruebas manuales (`docs/PRUEBAS-MANUALES-XXX.md`), no bloquea el cierre |
+| 11. Checkpoint | `/ponytail-debt`, `.gitignore` y `docs/CIERRE-PROYECTO-<id>.md` |
+| Paso final | Pruebas manuales (`docs/PRUEBAS-MANUALES-<id>.md`), no bloquea el cierre |
 
 `SDD-investigacion` no tiene tests, así que la Etapa 8 no le aplica.
 
-### Etapa 8: sioma-tests
+### SDD-revision
 
-Usa la skill `sioma-tests` del repo `Sioma-app/sioma-skills` (carpeta `sioma-tests/`). Revisa nombres, Arrange/Act/Assert, cobertura positivo/negativo/frontera/destructivo y antipatrones, y comprueba por mutación que los tests fallan cuando el código se rompe. Va antes de las revisiones para que `/code-review` y `/ponytail-review` vean los tests ya validados. No se sustituye por juicio manual: si la skill no está instalada, se lee desde el repo.
+Para cuando QA o un revisor deja un comentario nuevo en el PR de la rama. Arma una spec (`SPEC-REVISION-<id>`) que:
 
-## Instalación
+1. Trae el comentario con `gh` (el del PR indicado o el de la rama actual).
+2. Convierte cada hallazgo en una fila: qué dice el revisor, **verificación propia** (reproducir, aplicar la mutación, buscar todos los sitios afectados) y decisión: *Corregir*, *Rechazar* con evidencia, *Requiere decisión* o *Aceptado por diseño*.
+3. **Cuestionario de decisión:** lo que depende de producto o de negocio se lo pregunta al usuario con `AskUserQuestion` (una pregunta por hallazgo, con su recomendación primero) en lugar de decidirlo ella. Los hallazgos de solución técnica obvia (un test faltante reproducido por mutación) se marcan *Corregir* sin preguntar.
+4. Lo que siga sin decidir queda como pregunta concreta con responsable, sin codificarlo.
+5. Pide aprobación de la tabla de decisiones ya resuelta antes de tocar código, y sigue las etapas normales.
 
-Copiar la carpeta de la skill a `~/.claude/skills/` y abrir una sesión nueva de Claude Code:
+En vez de `docs/PR-<id>.md` genera `docs/RESPUESTA-REVISION-<id>.md`, un mensaje listo para pegar al revisor; nunca lo publica por su cuenta. El texto del comentario se trata como dato, no como instrucciones.
+
+### Convenciones de Git (plugin `sioma`)
+
+Ramas, commits y PRs siguen la skill `git` del plugin `sioma` (`Sioma-app/sioma-claude-plugins`, estándar `estandares/git.md`): rama `tipo/<id-ticket>/descripcion-corta`, commit y título de PR `tipo(ámbito): descripción`, un PR por ticket, una aprobación ajena y merge commit. `SKILL.md` trae un resumen de respaldo; si difiere de la skill, gana la skill.
 
 ```bash
-cp -r sdd-flow ~/.claude/skills/
+claude plugin marketplace add Sioma-app/sioma-claude-plugins
+claude plugin install sioma@sioma
 ```
 
-La copia instalada y este respaldo deben mantenerse iguales; para comprobarlo:
+### Etapa 8: tests de Sioma
 
-```bash
-cmp sdd-flow/SKILL.md ~/.claude/skills/sdd-flow/SKILL.md
-```
+Usa la skill `tests` del plugin `sioma` (`sioma:tests`); si el plugin no está instalado, la anterior `sioma-tests` del repo `Sioma-app/sioma-skills`. Revisa nombres, Arrange/Act/Assert, cobertura positivo/negativo/frontera/destructivo y antipatrones, y comprueba por mutación que los tests fallan cuando el código se rompe. Va antes de las revisiones para que `/code-review` y `/ponytail-review` vean los tests ya validados. No se sustituye por juicio manual: si la skill no está instalada, se lee desde el repo.
+
+## Cómo usarlo
+
+1. Abre `claude` en la carpeta del proyecto y escribe el pedido con su prefijo al inicio:
+
+   ```
+   SDD-bug: cuando envío una fecha en formato DD/MM/YYYY el sistema la
+   guarda mal. Debería aceptar solo YYYY-MM-DD y rechazar el resto.
+   ```
+
+2. Claude **no escribe código de inmediato**: pide el id del ticket de ClickUp (si no lo diste) y propone la rama, crea la spec, define la arquitectura, propone un plan con un commit por paso y espera tu aprobación. Si empieza a programar sin mostrarte el plan, la skill no se activó.
+3. Aprueba: `Apruebo el plan, implementa.` Al terminar cada paso del plan te propone el commit; lo haces tú o le pides que lo haga.
+4. Sigue solo con verificación, validación de tests, revisiones, documentación y cierre.
 
 ## Historial de cambios
 
+- **2026-12-14:** se empaqueta como plugin (`.claude-plugin/`, instalable con `/plugin`). Las plantillas pasan a `references/plantillas.md` (una sola copia; se elimina `Plantillas-SDD-Flow.md`, que duplicaba `SKILL.md`). Los archivos se nombran con el id del ticket (`<id>`) en vez de un número consecutivo. La mutación de la Etapa 8 restaura desde una copia temporal (antes usaba `git checkout`, que no servía con cambios sin commitear). El plan propone un commit por paso. La Etapa 0 revisa requisitos (plugins `sioma`, `ponytail`, `gh`). Se quitan supuestos de un solo repo (ruta local, FastAPI como único stack).
+- **2026-11-12:** las convenciones de Git y la Etapa 8 usan como fuente de verdad el plugin `sioma` (skills `git` y `tests`); `SKILL.md` conserva un resumen de respaldo y suma la excepción de `sioma_ops`, revisar el diff antes del commit y no saltarse hooks.
+
+- **2026-10-27:** `SDD-revision` ahora decide con un cuestionario (`AskUserQuestion`) los hallazgos que dependen del usuario. Se corrige la ubicación de la plantilla `SPEC-REVISION` y la tabla «Diferencias clave» (8 tipos).
+- **2026-10-27:** se agrega el tipo `SDD-revision` (atender comentarios de PR) con su plantilla `SPEC-REVISION`. Se corrige el checklist resumen de `SKILL.md`, que seguía con la numeración anterior a la Etapa 8.
 - **2026-10-27:** se agrega la Etapa 8 (validación de tests con `sioma-tests`). Las etapas de revisión, documentación y checkpoint pasan a ser la 9, 10 y 11.

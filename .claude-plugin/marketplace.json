@@ -1,0 +1,11 @@
+{
+  "name": "sioma-dev",
+  "owner": { "name": "Javi MN" },
+  "plugins": [
+    {
+      "name": "sdd-flow",
+      "source": "./",
+      "description": "Spec-Driven Development con prefijos SDD-agregar, SDD-bug, SDD-refactor, etc."
+    }
+  ]
+}
