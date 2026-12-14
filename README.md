@@ -54,6 +54,43 @@ Aplica Spec-Driven Development. Se activa **solo** si el mensaje empieza con uno
 
 Palabras sueltas como "agregar" o "arreglar" sin el prefijo no activan el flujo.
 
+### Flujo
+
+Estado actual del flujo. Se actualiza cada vez que cambian las etapas de `SKILL.md`.
+
+```
+ Mensaje con prefijo SDD-*
+          │
+          ▼
+ 0. Requisitos (plugins sioma y ponytail, gh) + aprendizajes de cierres anteriores
+          │
+          ▼
+ 1. Spec ──► docs/specs/SPEC-<id>.md   (plantilla según el prefijo; pide el ticket y propone la rama)
+          │
+          ▼
+ 2. Arquitectura ──► 3. Plan (un commit propuesto por paso) ──► 4. Aprobación explícita
+          │
+          ▼
+ 5. Implementación (guardrail de alcance; propone commit al cerrar cada paso)
+          │
+          ▼
+ 6. Tests (≥ criterios de aceptación) ──► 7. Verificación (corre hasta que pasen)
+          │
+          ▼
+ 8. sioma-tests (auditoría + mutación) ──► 9. ponytail + code-review (logs en docs/logs/)
+          │
+          ▼
+ 10. Docs (README, Swagger, entrega al front, PR-<id>.md o RESPUESTA-REVISION-<id>.md)
+          │
+          ▼
+ 11. Cierre (CIERRE-PROYECTO-<id>.md, ponytail-debt, commit sugerido)
+          │
+          ▼
+ Paso final: PRUEBAS-MANUALES-<id>.md (no bloquea el cierre)
+```
+
+`SDD-investigacion` cambia el recorrido: la Etapa 2 compara opciones, no hay tests (6 a 9) y el entregable es `docs/investigaciones/INVESTIGACION-<id>.md`.
+
 ### Etapas
 
 | Etapa | Qué hace |
