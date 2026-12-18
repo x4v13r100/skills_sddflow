@@ -10,8 +10,16 @@ skills_sddflow/
 │   ├── plugin.json               # Manifiesto del plugin
 │   └── marketplace.json          # Catálogo para instalarlo con /plugin
 ├── skills/sdd-flow/
-│   ├── SKILL.md                  # La skill: el flujo SDD completo
-│   ├── references/plantillas.md  # Plantillas de spec, una sección por tipo (se lee solo la del prefijo activo)
+│   ├── SKILL.md                  # La skill: activación, prohibiciones y etapas (≤ 25 KB)
+│   ├── references/               # Se leen solo en la etapa que las cita:
+│   │   ├── plantillas.md         #   spec por tipo, regla de título y <id>
+│   │   ├── revision.md           #   cómo se arma SDD-revision y la respuesta al revisor
+│   │   ├── solid.md              #   guía SOLID de la Etapa 5
+│   │   ├── validacion-tests.md   #   auditoría y mutación de la Etapa 8
+│   │   ├── revisiones.md         #   comandos por tipo, logs y diferencias entre tipos (Etapa 9)
+│   │   ├── documentacion.md      #   Swagger, entrega al front y PR (Etapa 10)
+│   │   ├── cierre.md             #   CIERRE, pruebas manuales y checklist resumen (Etapa 11)
+│   │   └── git.md                #   resumen de Git de respaldo si falta el plugin sioma
 │   ├── scripts/guardia.py        # Hook: pide confirmación ante las acciones prohibidas (tests en test_guardia.py)
 │   ├── scripts/trace_ac.py       # Matriz AC → test de la Etapa 6 (tests en test_trace_ac.py)
 │   └── evals/evals.json          # Casos de prueba de la skill (ver "Evals")
@@ -189,7 +197,10 @@ a `SKILL.md`.
   (`scripts/guardia.py`) que pide confirmación antes de commit, push, reset --hard, --force, --no-verify, borrados
   recursivos, SQL que modifica datos y lectura de `.env` o secretos. Correr sus tests: `python skills/sdd-flow/scripts/test_guardia.py`. Los criterios de aceptación van
   numerados (`AC-1`…) y la Etapa 6 corre `scripts/trace_ac.py`, que falla si algún AC queda sin test (los `[manual]` se
-  verifican en el cierre); el CIERRE incluye la matriz.
+  verifican en el cierre); el CIERRE incluye la matriz. La Etapa 1 clasifica el trabajo en **liviano** o **completo** (ante
+  duda, completo): el liviano recorta papeleo, nunca tests ni revisiones. Las etapas 8 y 9 corren sus revisiones en
+  paralelo con subagentes de solo lectura. `SKILL.md` baja de 48 KB a 25 KB: lo que se usa en una sola etapa pasa a
+  `references/`, sin quitar ninguna regla.
 - **2026-12-14:** se empaqueta como plugin (`.claude-plugin/`, instalable con `/plugin`). Las plantillas pasan a `references/plantillas.md` (una sola copia; se elimina `Plantillas-SDD-Flow.md`, que duplicaba `SKILL.md`). Los archivos se nombran con el id del ticket (`<id>`) en vez de un número consecutivo. La mutación de la Etapa 8 restaura desde una copia temporal (antes usaba `git checkout`, que no servía con cambios sin commitear). El plan propone un commit por paso. La Etapa 0 revisa requisitos (plugins `sioma`, `ponytail`, `gh`). Se quitan supuestos de un solo repo (ruta local, FastAPI como único stack).
 - **2026-11-12:** las convenciones de Git y la Etapa 8 usan como fuente de verdad el plugin `sioma` (skills `git` y `tests`); `SKILL.md` conserva un resumen de respaldo y suma la excepción de `sioma_ops`, revisar el diff antes del commit y no saltarse hooks.
 

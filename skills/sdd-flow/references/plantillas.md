@@ -1,6 +1,30 @@
 # Plantillas de spec (según el tipo de trabajo)
 
-Usa solo la sección del prefijo activo. Reglas de título y nombre de archivo: ver Etapa 1 de `SKILL.md`.
+Usa solo la sección del prefijo activo.
+
+## Regla de título y nombre de archivo (todas las plantillas)
+
+**Regla de título (obligatoria, sin excepción):** el título (`#`) de todo
+archivo de spec SIEMPRE es un comando `SDD-<tipo>: <pedido>`, nunca un
+nombre inventado. El identificador va en el nombre del archivo, no en el
+título.
+
+**`<id>` en nombres de archivo (spec, PR, cierre, pruebas manuales,
+respuesta a revisión):** es el id del ticket de ClickUp
+(`SPEC-BUGFIX-86bcx9h4p.md`); sin ticket, la descripción corta de la rama
+(`SPEC-BUGFIX-timeout-llamadas-noti.md`). Nunca un número consecutivo: dos
+devs en ramas paralelas generarían el mismo nombre.
+- Si el usuario escribió el prefijo, el título es su mensaje tal cual, sin
+  editar.
+- Si pidió la spec de otra forma (sin prefijo, en varios mensajes, o con
+  "haz una spec de..."), construye el título eligiendo el prefijo correcto
+  según el tipo de trabajo y resumiendo el pedido real en una sola línea.
+  Nunca dejes el placeholder ni uses un nombre genérico.
+- El título sirve como comando exacto para re-disparar o retomar esa spec
+  después, así que debe quedar completo y accionable, no un fragmento.
+
+Ej. con prefijo literal: `# SDD-agregar: quiero agregar un endpoint que
+permita marcar varias tareas como completadas a la vez`.
 
 Los criterios de aceptación van numerados (`AC-1`, `AC-2`…): cada test cita el suyo en el nombre o en un marker
 (`test_ac3_rechaza_fecha_invalida`, `@pytest.mark.ac("AC-3")`, `it("AC-3 ...")`), y `scripts/trace_ac.py` comprueba que
