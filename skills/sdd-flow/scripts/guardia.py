@@ -9,7 +9,8 @@ import os
 import re
 import sys
 
-GIT = r"\bgit\s+(?:-[cC]\s+\S+\s+|--?[\w-]+(?:=\S+)?\s+)*"
+VALOR = r"""(?:[^\s"']|"[^"]*"|'[^']*')+"""
+GIT = r"\bgit\s+(?:-[cC]\s+" + VALOR + r"\s+|--[\w-]+(?:=" + VALOR + r"|\s+" + VALOR + r")?\s+|-\w+\s+)*"
 SQL_CLIENTE = r"\b(?:mysql|mariadb|psql|sqlite3|sqlcmd|bq|clickhouse-client|duckdb|mongosh)\b"
 SQL_MUTANTE = r"\b(?:insert\s+into|update\s+\S+\s+set|delete\s+from|drop\s+(?:table|database|schema|index|view)|alter\s+table|truncate)\b"
 
@@ -17,15 +18,15 @@ COMANDOS = [
     (GIT + r"commit(?![\w-])", "git commit: el flujo solo hace commit cuando lo pides en ese mensaje"),
     (GIT + r"push(?![\w-])", "git push: cada push se confirma por separado y nunca a master"),
     (GIT + r"reset\s+(?:\S+\s+)*--hard\b", "git reset --hard descarta cambios"),
-    (r"(?:^|\s)--force(?:-with-lease)?\b", "--force reescribe historia o pisa archivos"),
-    (r"(?:^|\s)--no-verify\b", "--no-verify se salta los hooks del repo"),
-    (r"\brm\s+(?:-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r|(?:-r|--recursive)\s+(?:-f|--force)|(?:-f|--force)\s+(?:-r|--recursive))\b",
+    (r"\bgit\b[^|;&]*\s--force(?:-with-lease)?\b", "git --force reescribe historia o pisa archivos"),
+    (r"\bgit\b[^|;&]*\s--no-verify\b", "--no-verify se salta los hooks del repo"),
+    (r"\brm\s+(?:-[a-zA-Z]*[rR][a-zA-Z]*f[a-zA-Z]*|-[a-zA-Z]*f[a-zA-Z]*[rR][a-zA-Z]*|(?:-r|--recursive)\s+(?:-f|--force)|(?:-f|--force)\s+(?:-r|--recursive))\b",
      "rm -rf borra en forma recursiva"),
     (r"\bremove-item\b(?=.*-recurse)(?=.*-force)", "Remove-Item -Recurse -Force borra en forma recursiva"),
 ]
 
 SECRETOS = re.compile(
-    r"(?:^|[\s/\\'\"=<])(?:\.env(?!\.(?:example|sample|template|dist)\b)(?:\.[\w-]+)?|(?:[\w-]*[._-])?secrets?(?:[._-][\w.-]*)?"
+    r"(?:^|[\s/\\'\"=<])(?:\.env(?!\.(?:example|sample|template|dist)\b)(?:\.[\w-]+)?|(?:[\w-]*[._-])?secrets?\.(?:json|ya?ml|toml|env|ini|txt)"
     r"|credentials?[\w.-]*\.json|[\w.-]+\.pem|id_rsa|id_ed25519)(?=$|[\s'\";|&)>])",
     re.IGNORECASE,
 )
@@ -56,21 +57,23 @@ def decidir(evento):
         return motivo_comando(str(entrada.get("command") or ""))
     if herramienta == "Read":
         return motivo_lectura(str(entrada.get("file_path") or ""))
+    if herramienta == "Grep":
+        return motivo_lectura(str(entrada.get("path") or "")) or motivo_lectura(str(entrada.get("glob") or ""))
     return None
 
 
 def main():
-    try:
+    try:  # cualquier fallo deja pasar en silencio: las prohibiciones escritas en SKILL.md siguen valiendo
         evento = json.load(sys.stdin)
-    except ValueError:
+        motivo = decidir(evento) if isinstance(evento, dict) else None
+    except Exception:
         return
-    motivo = decidir(evento) if isinstance(evento, dict) else None
-    if motivo:
+    if motivo:  # JSON en ASCII: la consola de Windows no siempre escribe UTF-8
         json.dump({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "ask",
             "permissionDecisionReason": f"sdd-flow: {motivo}",
-        }}, sys.stdout, ensure_ascii=False)
+        }}, sys.stdout)
 
 
 if __name__ == "__main__":
