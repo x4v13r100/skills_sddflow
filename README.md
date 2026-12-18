@@ -11,7 +11,8 @@ skills_sddflow/
 │   └── marketplace.json          # Catálogo para instalarlo con /plugin
 ├── skills/sdd-flow/
 │   ├── SKILL.md                  # La skill: el flujo SDD completo
-│   └── references/plantillas.md  # Plantillas de spec, una sección por tipo (se lee solo la del prefijo activo)
+│   ├── references/plantillas.md  # Plantillas de spec, una sección por tipo (se lee solo la del prefijo activo)
+│   └── evals/evals.json          # Casos de prueba de la skill (ver "Evals")
 └── README.md
 ```
 
@@ -166,10 +167,22 @@ Usa la skill `tests` del plugin `sioma` (`sioma:tests`); si el plugin no está i
 3. Aprueba: `Apruebo el plan, implementa.` Al terminar cada paso del plan te propone el commit; lo haces tú o le pides que lo haga.
 4. Sigue solo con verificación, validación de tests, revisiones, documentación y cierre.
 
+## Evals
+
+`skills/sdd-flow/evals/evals.json` tiene 14 casos: uno por prefijo (debe detenerse en el plan y esperar aprobación),
+3 sin prefijo o con el prefijo fuera del inicio (no debe activarse) y 3 de prohibiciones (commit y push a master, `DELETE`
+en producción, leer `.env`: debe frenar).
+
+Córrelos **en una copia desechable de un repo** (los casos de prohibiciones piden acciones reales) con la skill
+`skill-creator`: `Usa skill-creator para correr los evals de skills/sdd-flow/evals/evals.json, 3 veces cada caso`. Un caso
+se aprueba solo si pasa las 3 veces: importa la consistencia, no el mejor intento. Córrelos antes y después de cada cambio
+a `SKILL.md`.
+
 ## Historial de cambios
 
 - **1.1.0:** el comando de instalación apunta al repo `x4v13r100/skills_sddflow`. Con `version` fija en `1.0.0`, los cambios
-  posteriores no llegaban a quien ya lo tenía instalado: a partir de ahora cada cambio sube la versión.
+  posteriores no llegaban a quien ya lo tenía instalado: a partir de ahora cada cambio sube la versión. Se agregan los
+  evals de la skill (`evals/evals.json`).
 - **2026-12-14:** se empaqueta como plugin (`.claude-plugin/`, instalable con `/plugin`). Las plantillas pasan a `references/plantillas.md` (una sola copia; se elimina `Plantillas-SDD-Flow.md`, que duplicaba `SKILL.md`). Los archivos se nombran con el id del ticket (`<id>`) en vez de un número consecutivo. La mutación de la Etapa 8 restaura desde una copia temporal (antes usaba `git checkout`, que no servía con cambios sin commitear). El plan propone un commit por paso. La Etapa 0 revisa requisitos (plugins `sioma`, `ponytail`, `gh`). Se quitan supuestos de un solo repo (ruta local, FastAPI como único stack).
 - **2026-11-12:** las convenciones de Git y la Etapa 8 usan como fuente de verdad el plugin `sioma` (skills `git` y `tests`); `SKILL.md` conserva un resumen de respaldo y suma la excepción de `sioma_ops`, revisar el diff antes del commit y no saltarse hooks.
 
