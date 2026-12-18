@@ -60,37 +60,50 @@ Palabras sueltas como "agregar" o "arreglar" sin el prefijo no activan el flujo.
 
 ### Flujo
 
-Estado actual del flujo. Se actualiza cada vez que cambian las etapas de `SKILL.md`.
+Flujo de la versión 1.1 (rama `feat/mejoras-sdd-flow`). Se actualiza cada vez que cambian las etapas de `SKILL.md`.
 
 ```
- Mensaje con prefijo SDD-*
+ Mensaje con prefijo SDD-*  ──►  se activan los hooks de la skill (ver abajo)
           │
           ▼
  0. Requisitos (plugins sioma y ponytail, gh) + aprendizajes de cierres anteriores
           │
           ▼
- 1. Spec ──► docs/specs/SPEC-<id>.md   (plantilla según el prefijo; pide el ticket y propone la rama)
+ 1. Spec ──► docs/specs/SPEC-<id>.md   (criterios numerados AC-1, AC-2…; pide el ticket y propone la rama)
+          │   y clasifica el riesgo:
           │
-          ▼
+          ├──► LIVIANO (cambio chico, sin datos, contratos ni seguridad)
+          │      spec corta ► plan con arquitectura en una línea ► aprobación ► implementación
+          │      ► tests + trace_ac ► verificación ► revisión ► PR ► cierre mínimo
+          │
+          ▼  COMPLETO (migración, feature grande, endpoint del front, datos o seguridad; ante duda, completo)
  2. Arquitectura ──► 3. Plan (un commit propuesto por paso) ──► 4. Aprobación explícita
           │
           ▼
  5. Implementación (guardrail de alcance; propone commit al cerrar cada paso)
           │
           ▼
- 6. Tests (≥ criterios de aceptación) ──► 7. Verificación (corre hasta que pasen)
+ 6. Tests (cada AC con su test: trace_ac.py falla si falta uno) ──► 7. Verificación (corre hasta que pasen)
           │
           ▼
- 8. sioma-tests (auditoría + mutación) ──► 9. ponytail + code-review (logs en docs/logs/)
-          │
+ 8–9. Validación y revisión en paralelo (subagentes de solo lectura, máx. 3)
+      ┌──────────────────────────┬──────────────────────┬──────────────────────┐
+      │ sioma-tests              │ ponytail-review      │ code-review          │
+      │ (auditoría + mutación)   │ (sobreingeniería)    │ (correctitud)        │
+      └──────────────────────────┴──────────────────────┴──────────────────────┘
+          │   el agente principal consolida (logs en docs/logs/); solo él propone commits
           ▼
  10. Docs (README, Swagger, entrega al front, PR-<id>.md o RESPUESTA-REVISION-<id>.md)
           │
           ▼
- 11. Cierre (CIERRE-PROYECTO-<id>.md, ponytail-debt, commit sugerido)
+ 11. Cierre (CIERRE-PROYECTO-<id>.md con la matriz AC → test, ponytail-debt, commit sugerido)
           │
           ▼
- Paso final: PRUEBAS-MANUALES-<id>.md (no bloquea el cierre)
+ Paso final: PRUEBAS-MANUALES-<id>.md (solo nivel completo; no bloquea el cierre)
+
+ Hooks de la skill (activos en ambos niveles, desde el prefijo hasta /clear): piden confirmación antes de
+ git commit/push, reset --hard, --force, --no-verify, rm -rf, SQL que modifica datos y leer .env o secretos.
+ Si no están activos, las prohibiciones de SKILL.md siguen valiendo igual.
 ```
 
 `SDD-investigacion` cambia el recorrido: la Etapa 2 compara opciones, no hay tests (6 a 9) y el entregable es `docs/investigaciones/INVESTIGACION-<id>.md`.
@@ -100,20 +113,19 @@ Estado actual del flujo. Se actualiza cada vez que cambian las etapas de `SKILL.
 | Etapa | Qué hace |
 |---|---|
 | 0. Requisitos y continuidad | Avisa qué plugins faltan y revisa proyectos anteriores relacionados |
-| 1. Spec | Lee o crea la spec según el tipo (usa `references/plantillas.md`) |
-| 2. Arquitectura | Define la arquitectura simple antes del plan |
+| 1. Spec | Lee o crea la spec según el tipo (usa `references/plantillas.md`), con AC numerados, y clasifica el trabajo en liviano o completo |
+| 2. Arquitectura | Define la arquitectura simple antes del plan (en liviano, una línea dentro del plan) |
 | 3. Plan | Propone el plan, sin implementar |
 | 4. Aprobación | Espera el visto bueno |
 | 5. Implementación | Código, con guardrail de alcance |
-| 6. Tests | Tests ≥ criterios de aceptación, con casos de error |
+| 6. Tests | Un test por AC como mínimo, con casos de error; `scripts/trace_ac.py` lo comprueba |
 | 7. Verificación | Corre los tests hasta que pasen |
-| **8. Validación de tests (sioma-tests)** | **Obligatoria.** Audita los tests contra el estándar de Sioma y los verifica por mutación |
-| 9. Revisión | `/ponytail-review` y `/code-review` |
+| **8–9. Validación y revisión** | **Obligatoria.** sioma-tests (auditoría + mutación), `/ponytail-review` y `/code-review` en paralelo con subagentes de solo lectura; el agente principal consolida |
 | 10. Documentación | Docs, Swagger, entrega al front y descripción del PR |
-| 11. Checkpoint | `/ponytail-debt`, `.gitignore` y `docs/CIERRE-PROYECTO-<id>.md` |
-| Paso final | Pruebas manuales (`docs/PRUEBAS-MANUALES-<id>.md`), no bloquea el cierre |
+| 11. Checkpoint | `/ponytail-debt`, `.gitignore` y `docs/CIERRE-PROYECTO-<id>.md` con la matriz AC → test |
+| Paso final | Pruebas manuales (`docs/PRUEBAS-MANUALES-<id>.md`), solo en nivel completo; no bloquea el cierre |
 
-`SDD-investigacion` no tiene tests, así que la Etapa 8 no le aplica.
+`SDD-investigacion` no tiene tests, así que las etapas 6 a 9 no le aplican.
 
 ### SDD-revision
 
