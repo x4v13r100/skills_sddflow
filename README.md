@@ -5,7 +5,7 @@ Plugin de Claude Code con la skill `sdd-flow` (Spec-Driven Development) para el 
 ## Contenido
 
 ```
-skills/
+skills_sddflow/
 ├── .claude-plugin/
 │   ├── plugin.json               # Manifiesto del plugin
 │   └── marketplace.json          # Catálogo para instalarlo con /plugin
@@ -20,11 +20,15 @@ skills/
 Requisitos: acceso de lectura a este repo en GitHub (y `git` autenticado si es privado).
 
 ```
-/plugin marketplace add x4v13r100/skills
+/plugin marketplace add x4v13r100/skills_sddflow
 /plugin install sdd-flow@sioma-dev
 ```
 
-Para recibir cambios: `/plugin marketplace update sioma-dev`.
+Para recibir cambios: `claude plugin update sdd-flow@sioma-dev` (o "Update marketplace" en `/plugin`) y luego
+`/reload-plugins` en la sesión abierta.
+
+**Al publicar un cambio, sube `version`** en `.claude-plugin/plugin.json` (semver: arreglo `x.y.Z`, cambio de flujo `x.Y.0`)
+y anótalo en el historial de abajo. Claude Code fija el plugin a esa versión: si no cambia, nadie recibe los commits nuevos.
 
 Plugins que el flujo usa (si faltan, la Etapa 0 avisa y esas etapas quedan en modo respaldo):
 
@@ -151,6 +155,8 @@ Usa la skill `tests` del plugin `sioma` (`sioma:tests`); si el plugin no está i
 
 ## Historial de cambios
 
+- **1.1.0:** el comando de instalación apunta al repo `x4v13r100/skills_sddflow`. Con `version` fija en `1.0.0`, los cambios
+  posteriores no llegaban a quien ya lo tenía instalado: a partir de ahora cada cambio sube la versión.
 - **2026-12-14:** se empaqueta como plugin (`.claude-plugin/`, instalable con `/plugin`). Las plantillas pasan a `references/plantillas.md` (una sola copia; se elimina `Plantillas-SDD-Flow.md`, que duplicaba `SKILL.md`). Los archivos se nombran con el id del ticket (`<id>`) en vez de un número consecutivo. La mutación de la Etapa 8 restaura desde una copia temporal (antes usaba `git checkout`, que no servía con cambios sin commitear). El plan propone un commit por paso. La Etapa 0 revisa requisitos (plugins `sioma`, `ponytail`, `gh`). Se quitan supuestos de un solo repo (ruta local, FastAPI como único stack).
 - **2026-11-12:** las convenciones de Git y la Etapa 8 usan como fuente de verdad el plugin `sioma` (skills `git` y `tests`); `SKILL.md` conserva un resumen de respaldo y suma la excepción de `sioma_ops`, revisar el diff antes del commit y no saltarse hooks.
 
