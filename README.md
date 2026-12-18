@@ -74,7 +74,8 @@ Flujo de la versión 1.1 (rama `feat/mejoras-sdd-flow`). Se actualiza cada vez q
           │
           ├──► LIVIANO (cambio chico, sin datos, contratos ni seguridad)
           │      spec corta ► plan con arquitectura en una línea ► aprobación ► implementación
-          │      ► tests + trace_ac ► verificación ► revisión ► PR ► cierre mínimo
+          │      ► tests + trace_ac ► verificación ► sioma-tests + ponytail-review + code-review (en paralelo)
+          │      ► PR ► cierre mínimo (sin log de ponytail aparte, entrega al front ni pruebas manuales)
           │
           ▼  COMPLETO (migración, feature grande, endpoint del front, datos o seguridad; ante duda, completo)
  2. Arquitectura ──► 3. Plan (un commit propuesto por paso) ──► 4. Aprobación explícita
