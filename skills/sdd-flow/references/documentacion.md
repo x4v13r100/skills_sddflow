@@ -110,7 +110,7 @@ las borres en silencio).
 ```
 - Resultado: [N/N tests ✅; qué cubren los nuevos (acceptance criteria)]
 - Revisiones: `/ponytail-review` y `/code-review` sin hallazgos
-  pendientes — logs en `docs/logs/`
+  pendientes — logs en `docs/logs/` (en nivel liviano, resumen en el CIERRE)
 - **No se probó:** [lo que quedó sin cubrir y por qué, o "nada"]
 
 ## ⚠️ Impacto y riesgos

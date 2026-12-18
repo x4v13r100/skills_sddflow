@@ -31,7 +31,7 @@ Los criterios de aceptación van numerados (`AC-1`, `AC-2`…): cada test cita e
 ninguno quede sin test. Marca `[manual]` solo lo que no se puede probar con un test (revisión, rollback, un
 documento); se verifica en el cierre. `SDD-investigacion` no lleva tests ni pasa por `trace_ac.py`.
 
-Toda spec lleva bajo el ticket la línea `**Nivel:** liviano|completo — motivo` (ver "Nivel del trabajo" en `SKILL.md`).
+Toda spec (salvo `SDD-investigacion`) lleva bajo el ticket la línea `**Nivel:** liviano|completo — motivo` (ver "Nivel del trabajo" en `SKILL.md`).
 En nivel liviano, la spec se queda con título, cabecera, problema (o comportamiento actual y esperado), acceptance
 criteria y fuera de alcance; el resto de las secciones se omite.
 
@@ -82,6 +82,7 @@ Guarda como `docs/specs/SPEC-BUGFIX-<id>.md`
 # SDD-bug: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Comportamiento actual (el bug)
 [Qué está pasando que no debería. Input exacto → output incorrecto observado.]
@@ -117,6 +118,7 @@ Guarda como `docs/specs/SPEC-REFACTOR-<id>.md`
 # SDD-refactor: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Motivo
 [Por qué hace falta, no "porque sí".]
@@ -150,6 +152,7 @@ Guarda como `docs/specs/SPEC-MIGRACION-<id>.md`
 # SDD-migracion: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Motivo
 [Por qué hace falta el cambio de esquema/datos.]
@@ -194,6 +197,7 @@ Guarda como `docs/specs/SPEC-OPTIMIZACION-<id>.md`
 # SDD-optimizacion: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Problema de rendimiento
 [Medición actual concreta: tiempo, cantidad de queries, uso de memoria,
@@ -229,6 +233,7 @@ Guarda como `docs/specs/SPEC-TESTS-<id>.md`
 # SDD-tests: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Código sin cobertura
 [Qué módulo o función no tiene tests actualmente.]
@@ -306,6 +311,7 @@ Guarda como `docs/specs/SPEC-REVISION-<id>.md`
 # SDD-revision: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Origen
 - PR / rama: [#N y nombre de la rama]

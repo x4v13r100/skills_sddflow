@@ -11,6 +11,7 @@ Genera un archivo `docs/CIERRE-PROYECTO-<id>.md` (o
 ## Tipo de trabajo
 [SDD-agregar / SDD-bug / SDD-refactor / SDD-migracion /
 SDD-optimizacion / SDD-tests / SDD-investigacion / SDD-revision]
+Nivel: [liviano / completo; no aplica en SDD-investigacion]
 
 ## Estado de las etapas
 [Tabla o lista de las etapas aplicables, todas en verde]
@@ -21,6 +22,10 @@ SDD-optimizacion / SDD-tests / SDD-investigacion / SDD-revision]
 
 ## Validación de tests (sioma-tests)
 [La sección de la Etapa 8; omitir en SDD-investigacion]
+
+## Revisiones
+[Completo: enlaces a los logs de `docs/logs/`. Liviano: resumen de
+ponytail, `/code-review` y `/ponytail-debt` (hallazgos y qué se hizo)]
 
 ## Aprendizajes
 Qué aprendí sobre SDD:
@@ -89,7 +94,7 @@ Adapta el contenido según el tipo:
 - [ ] 6. Tests/mediciones según corresponda al tipo; `trace_ac.py` sale con 0 (cada AC con su test)
 - [ ] 7. Todo pasa, verificado que no se debilitó ningún test
 - [ ] 8. Tests validados con la skill `sioma:tests` (o `sioma-tests` si no está el plugin; auditoría + mutación), resultado anotado para el cierre (salvo SDD-investigacion)
-- [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo, en paralelo con la auditoría de la Etapa 8 (subagentes de solo lectura) — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/`
+- [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo, en paralelo con la auditoría de la Etapa 8 (subagentes de solo lectura) — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/` (en nivel liviano, resumidos en el CIERRE)
 - [ ] 10. Documentación (README o documento de hallazgos) generada y pasa la prueba de fuego, más docs/PR-<id>.md generado (salvo SDD-investigacion); si el trabajo tocó endpoints HTTP, Swagger revisado y sin schemas opacos; si cambió un contrato que consume el front/mobile, entrega al front generada (página compartible o `docs/ENTREGA-FRONT-<id>.md`) con su link en el PR y en el CIERRE
 - [ ] 11. Checkpoint con aprendizajes documentado, incluye `/ponytail-debt` corrido (salvo SDD-investigacion)
 - [ ] Paso final (solo nivel completo). docs/PRUEBAS-MANUALES-<id>.md generado (no bloquea el cierre, es para verificar con calma después)

@@ -113,7 +113,8 @@ CIERRE
 [ ] Tests siguen pasando después del cambio
 ```
 
-No omitas este log aunque el hallazgo parezca trivial, o aunque la
+**Solo en nivel completo** (en liviano, la salida va resumida en la sección "Revisiones" del
+CIERRE, sin archivo). No omitas este log aunque el hallazgo parezca trivial, o aunque la
 respuesta sea del tipo "Lean already. Ship." (en ese caso, el log solo
 confirma que no hubo hallazgos nuevos).
 
@@ -121,7 +122,7 @@ confirma que no hubo hallazgos nuevos).
 
 `/code-review` reporta con su propio formato (`ReportFindings`), no el
 formato comprimido de ponytail — no hace falta traducirlo. Guarda la
-salida tal cual en `docs/logs/code-review-<fecha>.log`. Si encontró
+salida tal cual en `docs/logs/code-review-<fecha>.log` (en liviano, resumida en el CIERRE). Si encontró
 algo, aplícalo (o corre `/code-review --fix`) y vuelve a correr los
 tests (Etapa 7) antes de seguir a la Etapa 10 — un hallazgo de
 `/code-review` es un bug real, no una sugerencia de estilo.

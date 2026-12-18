@@ -124,7 +124,7 @@ comandos disponibles si están:
 
 | Requisito | Lo usa | Si falta |
 |---|---|---|
-| Plugin `sioma` (skills `sioma:git` y `sioma:tests`) | Convenciones de Git, Etapa 8 | Resumen de respaldo de Git de este archivo; Etapa 8 lee la skill desde el repo |
+| Plugin `sioma` (skills `sioma:git` y `sioma:tests`) | Convenciones de Git, Etapa 8 | `references/git.md`; Etapa 8 lee la skill desde el repo |
 | Plugin `ponytail` (`/ponytail-review`, `-audit`, `-debt`, `-gain`) | Etapas 2, 9 y 11 | Checklist manual de la Etapa 9 |
 | `gh` autenticado (`gh auth status`) | `SDD-revision`, leer skills desde el repo | `SDD-revision` no puede traer el comentario: pide al usuario que lo pegue |
 
@@ -137,7 +137,7 @@ luego sigue, no bloquees.
 `docs/CIERRE-PROYECTO-*.md` de un proyecto anterior en este repo o en
 repos hermanos referenciados. Si existe:
 
-- Lee la sección "Aprendizajes de este proyecto" del cierre anterior
+- Lee la sección "Aprendizajes" del cierre anterior
 - Menciona brevemente al usuario qué aprendizajes previos vas a tener en
   cuenta
 - No repitas errores o simplificaciones ya identificadas como "hacer
@@ -183,12 +183,11 @@ En **liviano** cambia solo el papeleo:
 - Spec corta: título, cabecera, problema (o comportamiento actual y
   esperado), acceptance criteria numerados y fuera de alcance.
 - Etapa 2: la arquitectura es una línea dentro del plan.
-- Etapa 9: las salidas de ponytail y `/code-review` van resumidas en el
-  CIERRE, sin archivos de log aparte.
+- Etapa 9: ponytail y `/code-review` se resumen en la sección
+  "Revisiones" del CIERRE, sin archivos en `docs/logs/`.
 - Etapa 10: sin entrega al front (si cambia un contrato, no es liviano);
   README solo si cambia algo de lo que ya documenta; `docs/PR-<id>.md` sí.
-- Etapa 11: CIERRE mínimo (trazabilidad, validación de tests y un
-  aprendizaje). Sin paso final de pruebas manuales.
+- Etapa 11: CIERRE mínimo (ver Etapa 11). Sin pruebas manuales.
 
 **Nunca se omite en ninguno de los dos niveles:** las prohibiciones y sus
 hooks, la aprobación del plan (Etapa 4), un test por AC con `trace_ac.py`
@@ -221,7 +220,7 @@ Antes de darla por completa, verifica:
 
 ## Etapa 2 — Arquitectura (obligatoria antes del plan)
 
-Para features nuevas y migraciones es un paso completo. En nivel
+Para una feature completa y las migraciones es un paso completo. En nivel
 liviano, bugfix, tests, optimización pequeña o `SDD-revision` puede ser
 una sola línea dentro del plan ("no cambia la arquitectura, solo X"),
 pero se declara siempre, no se omite en silencio; si un hallazgo de
@@ -399,21 +398,25 @@ Dos revisiones con propósitos distintos — ninguna reemplaza a la otra:
 Las tres revisiones no dependen entre sí: lánzalas a la vez, en un solo
 mensaje, con la herramienta Agent (máximo 3 subagentes):
 
-1. Auditoría de tests con `sioma:tests` en modo revisión (paso 1 y 2 de
-   la Etapa 8).
-2. Las revisiones de ponytail del tipo de trabajo (abajo).
-3. `/code-review` con el nivel del tipo de trabajo (abajo).
+1. Auditoría de tests con `sioma:tests` en modo revisión (pasos 1 y 2).
+2. `/ponytail-review` (y `/ponytail-debt` en bugs) del tipo de trabajo.
+3. `/code-review` con el nivel del tipo, sin `--fix`.
+
+Van en paralelo solo esas revisiones de lo ya implementado (comandos en
+`references/revisiones.md`). `/ponytail-audit` corre en la Etapa 2 y
+`/ponytail-gain` al cierre, sobre el código final, por ti.
 
 Reglas:
 - **Subagentes de solo lectura.** En el encargo diles que no modifiquen
   archivos ni ejecuten git, y que devuelvan su reporte tal cual. Las
   prohibiciones valen igual dentro de un subagente.
 - **Solo tú (el agente principal) cambias código y propones commits.**
-  Con los reportes: escribe los logs, corrige, haz la mutación de la
-  Etapa 8 (edita archivos: no va en paralelo) y vuelve a la Etapa 7 si
-  algo cambió.
-- Si aplicar ponytail cambia código, vuelve a correr `/code-review` sobre
-  ese diff: el reporte paralelo revisó la versión anterior.
+  Con los reportes, en este orden: escribe los logs, aplica las
+  correcciones, haz la mutación de la Etapa 8 sobre el código ya
+  corregido (edita archivos: no va en paralelo) y vuelve a la Etapa 7.
+- Los tres revisaron la versión previa a las correcciones: si estas
+  cambian código de producción, vuelve a correr `/code-review` sobre ese
+  diff; si cambian tests, vuelve a auditar esos tests.
 - Si no puedes lanzar subagentes, o una skill no carga dentro de uno,
   corre las revisiones una tras otra: sioma-tests, ponytail y después
   `/code-review`.
@@ -475,7 +478,8 @@ No des el trabajo por cerrado hasta confirmar todo esto:
       las convenciones de Git — sugeridos como texto, no ejecutados
 
 En nivel liviano, el CIERRE lleva solo "Tipo de trabajo" (con el nivel),
-"Trazabilidad AC → test", "Validación de tests" y un aprendizaje.
+"Trazabilidad AC → test", "Validación de tests", "Revisiones" (resumen de
+ponytail, `/code-review` y `/ponytail-debt`) y un aprendizaje.
 
 Genera `docs/CIERRE-PROYECTO-<id>.md` (o `docs/CIERRE-INVESTIGACION-<id>.md`
 para spikes) con la plantilla de `references/cierre.md`.
