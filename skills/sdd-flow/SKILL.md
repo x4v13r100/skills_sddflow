@@ -2,6 +2,12 @@
 name: sdd-flow
 description: >-
   Aplica Spec-Driven Development (SDD) en proyectos de código. Se activa SOLO cuando el mensaje del usuario empieza explícitamente con uno de estos prefijos, "SDD-agregar", "SDD-bug", "SDD-refactor", "SDD-migracion", "SDD-optimizacion", "SDD-tests", "SDD-investigacion" o "SDD-revision" (mayúsculas/minúsculas indistinto). NO se activa por palabras sueltas como "agregar", "arreglar", "optimizar" o "migrar" sin ese prefijo — esas palabras solas activan comportamiento normal, no el flujo SDD. Cuando se activa, exige leer/crear la spec correspondiente al tipo de trabajo, definir arquitectura simple, proponer un plan sin implementar, esperar aprobación, y después verificar con tests, validar esos tests con la skill de tests de Sioma, aplicar las convenciones de Git del equipo, revisión anti-sobreingeniería, documentación y checkpoint antes de dar el trabajo por cerrado.
+hooks:
+  PreToolUse:
+    - matcher: "Bash|PowerShell|Read"
+      hooks:
+        - type: command
+          command: 'python3 "${CLAUDE_PLUGIN_ROOT}/skills/sdd-flow/scripts/guardia.py" 2>/dev/null || python "${CLAUDE_PLUGIN_ROOT}/skills/sdd-flow/scripts/guardia.py"'
 ---
 
 # SDD Flow
@@ -73,6 +79,14 @@ Estas reglas no se suspenden aunque el plan ya esté aprobado, aunque
 el usuario tenga prisa, ni aunque parezcan "un detalle menor" dentro
 de una etapa aprobada. Si alguna bloquea seguir, detente y pregunta
 explícitamente — no la saltees ni la reinterpretes.
+
+**Reforzadas por hooks.** Desde que se activa la skill, un hook
+(`scripts/guardia.py`) pide confirmación antes de `git commit`, `git push`,
+`git reset --hard`, `--force`, `--no-verify`, borrados recursivos, SQL que
+modifica datos por un cliente de BD y lectura de `.env`, secretos o llaves.
+Que el hook pida confirmación no significa que puedas proponer la acción
+sin motivo, y si el hook no está activo (skill copiada a mano, sin Python)
+estas reglas valen igual, tal como están escritas.
 
 1. **Nunca ejecutes SQL que modifique datos** (INSERT, UPDATE, DELETE,
    DROP, ALTER, TRUNCATE) contra una base de datos que no sea de
