@@ -535,8 +535,8 @@ quede esperando (ver "Pruebas manuales" al final de este documento).
 
 ## Etapa 8 — Validación de tests (sioma-tests)
 
-Va después de la verificación y antes de las revisiones, para que
-`/code-review` y `/ponytail-review` vean los tests ya validados. Aplica a
+Va después de la verificación, y su auditoría corre en paralelo con las
+revisiones de la Etapa 9 (ver "Ejecución en paralelo" ahí). Aplica a
 TODA corrida de spec que haya producido o tocado tests (cualquier
 tipo salvo `SDD-investigacion`, que no tiene tests). No se ofrece ni se omite: se ejecuta siempre.
 
@@ -595,9 +595,32 @@ Dos revisiones con propósitos distintos — ninguna reemplaza a la otra:
 - **`/code-review`** busca bugs de correctitud — concurrencia, lógica
   de negocio, casos borde. **Nunca busca sobreingeniería.**
 
-Corre ambas, en este orden (ponytail primero, código más simple es más
-fácil de revisar por bugs después). El comando (o los comandos) exacto
-depende del tipo de trabajo:
+### Ejecución en paralelo (etapas 8 y 9)
+
+Las tres revisiones no dependen entre sí: lánzalas a la vez, en un solo
+mensaje, con la herramienta Agent (máximo 3 subagentes):
+
+1. Auditoría de tests con `sioma:tests` en modo revisión (paso 1 y 2 de
+   la Etapa 8).
+2. Las revisiones de ponytail del tipo de trabajo (abajo).
+3. `/code-review` con el nivel del tipo de trabajo (abajo).
+
+Reglas:
+- **Subagentes de solo lectura.** En el encargo diles que no modifiquen
+  archivos ni ejecuten git, y que devuelvan su reporte tal cual. Las
+  prohibiciones valen igual dentro de un subagente.
+- **Solo tú (el agente principal) cambias código y propones commits.**
+  Con los tres reportes: escribe los logs (abajo), aplica las
+  correcciones, haz la verificación por mutación de la Etapa 8 (paso 3,
+  que sí edita archivos y por eso no va en paralelo) y vuelve a la
+  Etapa 7 si algo cambió.
+- Si aplicar ponytail cambia código, vuelve a correr `/code-review` sobre
+  ese diff: el reporte paralelo revisó la versión anterior.
+- Si no puedes lanzar subagentes, o una skill no carga dentro de uno,
+  corre las revisiones una tras otra: sioma-tests, ponytail y después
+  `/code-review`.
+
+El comando (o los comandos) exacto depende del tipo de trabajo:
 
 ### SDD-agregar (feature)
 ```
@@ -1019,7 +1042,7 @@ Adapta el contenido según el tipo:
 - [ ] 6. Tests/mediciones según corresponda al tipo; `trace_ac.py` sale con 0 (cada AC con su test)
 - [ ] 7. Todo pasa, verificado que no se debilitó ningún test
 - [ ] 8. Tests validados con la skill `sioma:tests` (o `sioma-tests` si no está el plugin; auditoría + mutación), resultado anotado para el cierre (salvo SDD-investigacion)
-- [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/`
+- [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo, en paralelo con la auditoría de la Etapa 8 (subagentes de solo lectura) — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/`
 - [ ] 10. Documentación (README o documento de hallazgos) generada y pasa la prueba de fuego, más docs/PR-<id>.md generado (salvo SDD-investigacion); si el trabajo tocó endpoints HTTP, Swagger revisado y sin schemas opacos; si cambió un contrato que consume el front/mobile, entrega al front generada (página compartible o `docs/ENTREGA-FRONT-<id>.md`) con su link en el PR y en el CIERRE
 - [ ] 11. Checkpoint con aprendizajes documentado, incluye `/ponytail-debt` corrido (salvo SDD-investigacion)
 - [ ] Paso final (solo nivel completo). docs/PRUEBAS-MANUALES-<id>.md generado (no bloquea el cierre, es para verificar con calma después)
