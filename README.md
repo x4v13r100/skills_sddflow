@@ -13,6 +13,7 @@ skills_sddflow/
 │   ├── SKILL.md                  # La skill: el flujo SDD completo
 │   ├── references/plantillas.md  # Plantillas de spec, una sección por tipo (se lee solo la del prefijo activo)
 │   ├── scripts/guardia.py        # Hook: pide confirmación ante las acciones prohibidas (tests en test_guardia.py)
+│   ├── scripts/trace_ac.py       # Matriz AC → test de la Etapa 6 (tests en test_trace_ac.py)
 │   └── evals/evals.json          # Casos de prueba de la skill (ver "Evals")
 └── README.md
 ```
@@ -186,7 +187,9 @@ a `SKILL.md`.
   posteriores no llegaban a quien ya lo tenía instalado: a partir de ahora cada cambio sube la versión. Se agregan los
   evals de la skill (`evals/evals.json`). Las prohibiciones quedan reforzadas por un hook de la skill
   (`scripts/guardia.py`) que pide confirmación antes de commit, push, reset --hard, --force, --no-verify, borrados
-  recursivos, SQL que modifica datos y lectura de `.env` o secretos. Correr sus tests: `python skills/sdd-flow/scripts/test_guardia.py`.
+  recursivos, SQL que modifica datos y lectura de `.env` o secretos. Correr sus tests: `python skills/sdd-flow/scripts/test_guardia.py`. Los criterios de aceptación van
+  numerados (`AC-1`…) y la Etapa 6 corre `scripts/trace_ac.py`, que falla si algún AC queda sin test (los `[manual]` se
+  verifican en el cierre); el CIERRE incluye la matriz.
 - **2026-12-14:** se empaqueta como plugin (`.claude-plugin/`, instalable con `/plugin`). Las plantillas pasan a `references/plantillas.md` (una sola copia; se elimina `Plantillas-SDD-Flow.md`, que duplicaba `SKILL.md`). Los archivos se nombran con el id del ticket (`<id>`) en vez de un número consecutivo. La mutación de la Etapa 8 restaura desde una copia temporal (antes usaba `git checkout`, que no servía con cambios sin commitear). El plan propone un commit por paso. La Etapa 0 revisa requisitos (plugins `sioma`, `ponytail`, `gh`). Se quitan supuestos de un solo repo (ruta local, FastAPI como único stack).
 - **2026-11-12:** las convenciones de Git y la Etapa 8 usan como fuente de verdad el plugin `sioma` (skills `git` y `tests`); `SKILL.md` conserva un resumen de respaldo y suma la excepción de `sioma_ops`, revisar el diff antes del commit y no saltarse hooks.
 

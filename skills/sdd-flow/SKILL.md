@@ -309,7 +309,8 @@ Ej. con prefijo literal: `# SDD-agregar: quiero agregar un endpoint que
 permita marcar varias tareas como completadas a la vez`.
 
 Antes de darla por completa, verifica:
-- [ ] Cada acceptance criterion se puede convertir en un test de sí/no
+- [ ] Los acceptance criteria están numerados (`AC-1`, `AC-2`…) y cada uno
+      se puede convertir en un test de sí/no (o va marcado `[manual]`)
       (o, para SDD-investigacion, en una pregunta respondida sí/no)
 - [ ] No hay criterios ambiguos ("debe funcionar bien", "debe ser rápido")
 - [ ] El "fuera de alcance" está explícito, no implícito
@@ -374,7 +375,9 @@ por mensajes ambiguos tipo "ok" sin contexto — si hay duda, pregunta
 - Implementa SOLO lo aprobado.
 - Escribe un test por cada acceptance criterion de la spec (excepto en
   `SDD-investigacion`, donde el entregable es un documento de hallazgos
-  y recomendación, no código productivo).
+  y recomendación, no código productivo). Cada test cita su AC en el
+  nombre o en un marker: `test_ac3_rechaza_fecha_invalida`,
+  `@pytest.mark.ac("AC-3")`, `it("AC-3 ...")`.
 - No agregues abstracciones, capas o funcionalidades que la spec no pida.
 - **Punto de commit al terminar cada paso del plan.** Cuando el paso está
   hecho y sus tests pasan, detente y propón el commit: archivos a incluir
@@ -451,10 +454,20 @@ está bien.
 
 ## Etapa 6 — Tests
 
-Antes de dar los tests por completos, compara:
-- [ ] Cantidad de tests ≥ cantidad de acceptance criteria de la spec
-- [ ] Cada test se puede rastrear a un criterio específico
+Antes de dar los tests por completos, corre la matriz de trazabilidad:
+
+```bash
+python "${CLAUDE_SKILL_DIR}/scripts/trace_ac.py" docs/specs/SPEC-<id>.md <carpeta-de-tests>
+```
+
+- [ ] Sale con 0: cada AC tiene al menos un test (los `[manual]` se
+      listan aparte y se verifican en el cierre). Con 1, escribe los
+      tests que faltan; con 2, la spec no tiene AC numerados: numéralos.
 - [ ] Se cubren también los casos de error, no solo el camino feliz
+- [ ] Guarda la matriz: va en el CIERRE
+
+Si no hay Python, arma la matriz a mano (AC → test) con el mismo
+criterio; contar tests contra criterios no basta.
 
 Para `SDD-optimizacion`: además de los tests funcionales (que confirman
 que el comportamiento no cambió), incluye la medición de rendimiento
@@ -466,8 +479,8 @@ checksums, o comparación de muestras antes/después).
 Para `SDD-investigacion`: esta etapa no aplica — no hay tests, hay
 un documento de hallazgos (ver Etapa 10 adaptada).
 
-Si la cantidad de tests es menor a la de acceptance criteria, dilo
-explícitamente antes de seguir — no lo dejes pasar en silencio.
+Si algún AC queda sin test, dilo explícitamente antes de seguir — no
+lo dejes pasar en silencio.
 
 ## Etapa 7 — Verificación (automática, sin que se te pida)
 
@@ -873,6 +886,10 @@ SDD-optimizacion / SDD-tests / SDD-investigacion / SDD-revision]
 ## Estado de las etapas
 [Tabla o lista de las etapas aplicables, todas en verde]
 
+## Trazabilidad AC → test
+[La matriz de `trace_ac.py` de la Etapa 6, y cómo se verificó cada AC
+`[manual]`; omitir en SDD-investigacion]
+
 ## Validación de tests (sioma-tests)
 [La sección de la Etapa 8; omitir en SDD-investigacion]
 
@@ -965,7 +982,7 @@ Adapta el contenido según el tipo:
 - [ ] 3. Plan propuesto, sin implementar todavía
 - [ ] 4. Aprobación explícita del usuario
 - [ ] 5. Implementación limitada a lo aprobado (guardrail de alcance respetado)
-- [ ] 6. Tests/mediciones según corresponda al tipo, cantidad verificada
+- [ ] 6. Tests/mediciones según corresponda al tipo; `trace_ac.py` sale con 0 (cada AC con su test)
 - [ ] 7. Todo pasa, verificado que no se debilitó ningún test
 - [ ] 8. Tests validados con la skill `sioma:tests` (o `sioma-tests` si no está el plugin; auditoría + mutación), resultado anotado para el cierre (salvo SDD-investigacion)
 - [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/`

@@ -2,6 +2,11 @@
 
 Usa solo la sección del prefijo activo. Reglas de título y nombre de archivo: ver Etapa 1 de `SKILL.md`.
 
+Los criterios de aceptación van numerados (`AC-1`, `AC-2`…): cada test cita el suyo en el nombre o en un marker
+(`test_ac3_rechaza_fecha_invalida`, `@pytest.mark.ac("AC-3")`, `it("AC-3 ...")`), y `scripts/trace_ac.py` comprueba que
+ninguno quede sin test. Marca `[manual]` solo lo que no se puede probar con un test (revisión, rollback, un
+documento); se verifica en el cierre. `SDD-investigacion` no lleva tests ni pasa por `trace_ac.py`.
+
 ## SDD-agregar (Feature nueva)
 
 Guarda como `docs/specs/SPEC-<id>.md`
@@ -37,7 +42,7 @@ Guarda como `docs/specs/SPEC-<id>.md`
 - [Qué validar, qué NO exponer]
 
 ## Acceptance Criteria
-- [ ] [Cada criterio debe poder convertirse directamente en un test]
+- [ ] AC-1: [Cada criterio debe poder convertirse directamente en un test]
 ```
 
 ## SDD-bug (Bugfix)
@@ -71,8 +76,8 @@ Guarda como `docs/specs/SPEC-BUGFIX-<id>.md`
 - [ ] Los tests existentes que ya pasaban siguen pasando
 
 ## Acceptance Criteria
-- [ ] [Input específico] → [output correcto esperado]
-- [ ] No se modificó código fuera del alcance declarado
+- [ ] AC-1: [Input específico] → [output correcto esperado]
+- [ ] AC-2: [manual] No se modificó código fuera del alcance declarado
 ```
 
 ## SDD-refactor
@@ -102,10 +107,10 @@ Guarda como `docs/specs/SPEC-REFACTOR-<id>.md`
   caracterización antes de refactorizar.]
 
 ## Acceptance Criteria
-- [ ] Todos los tests que pasaban ANTES siguen pasando DESPUÉS, sin
+- [ ] AC-1: Todos los tests que pasaban ANTES siguen pasando DESPUÉS, sin
       modificarlos
-- [ ] El comportamiento observable es idéntico antes y después
-- [ ] Ponytail Review confirma reducción de complejidad/duplicación
+- [ ] AC-2: El comportamiento observable es idéntico antes y después
+- [ ] AC-3: [manual] Ponytail Review confirma reducción de complejidad/duplicación
 ```
 
 ## SDD-migracion
@@ -147,9 +152,9 @@ ejecución en transacción, etc.)]
 - [Qué no se toca en esta migración]
 
 ## Acceptance Criteria
-- [ ] Los datos migrados cumplen el estado deseado descrito arriba
-- [ ] No se perdió ningún registro que no debía perderse
-- [ ] El rollback fue probado y funciona
+- [ ] AC-1: Los datos migrados cumplen el estado deseado descrito arriba
+- [ ] AC-2: No se perdió ningún registro que no debía perderse
+- [ ] AC-3: [manual] El rollback fue probado y funciona
 ```
 
 ## SDD-optimizacion
@@ -182,9 +187,9 @@ etc. No "es lento" — un número.]
 cómo se va a confirmar eso.]
 
 ## Acceptance Criteria
-- [ ] La métrica objetivo se cumple (número concreto)
-- [ ] Los tests funcionales existentes siguen pasando sin modificar
-- [ ] El resultado (no solo la velocidad) es idéntico antes y después
+- [ ] AC-1: La métrica objetivo se cumple (número concreto)
+- [ ] AC-2: Los tests funcionales existentes siguen pasando sin modificar
+- [ ] AC-3: El resultado (no solo la velocidad) es idéntico antes y después
 ```
 
 ## SDD-tests
@@ -215,10 +220,10 @@ esos se documentan como "comportamiento actual", no se corrigen aquí).]
   Si se encuentra un bug, se anota para un SDD-bug aparte.]
 
 ## Acceptance Criteria
-- [ ] Cada función listada en el alcance tiene al menos un test
-- [ ] Los tests documentan el comportamiento actual (no el ideal)
-- [ ] Los tests pasan contra el código sin modificar
-- [ ] Se anotaron los bugs encontrados (si los hay) como hallazgos,
+- [ ] AC-1: Cada función listada en el alcance tiene al menos un test
+- [ ] AC-2: [manual] Los tests documentan el comportamiento actual (no el ideal)
+- [ ] AC-3: Los tests pasan contra el código sin modificar
+- [ ] AC-4: [manual] Se anotaron los bugs encontrados (si los hay) como hallazgos,
       sin corregirlos en este trabajo
 ```
 
@@ -259,9 +264,9 @@ Documento en `docs/investigaciones/` con: hallazgos por opción,
 comparación según el criterio, y recomendación final.
 
 ## Acceptance Criteria
-- [ ] Cada opción fue evaluada contra el mismo criterio
-- [ ] Hay una recomendación clara, no solo una lista de pros/contras
-- [ ] La recomendación es accionable (el siguiente paso es claro)
+- [ ] AC-1: Cada opción fue evaluada contra el mismo criterio
+- [ ] AC-2: Hay una recomendación clara, no solo una lista de pros/contras
+- [ ] AC-3: La recomendación es accionable (el siguiente paso es claro)
 ```
 
 ## SDD-revision (Atender el comentario de un PR)
@@ -291,9 +296,9 @@ Guarda como `docs/specs/SPEC-REVISION-<id>.md`
 - [Hallazgos que se dejan para otro trabajo, con el motivo]
 
 ## Acceptance Criteria
-- [ ] Todo hallazgo del comentario tiene una decisión (ninguno queda sin tratar)
-- [ ] Cada hallazgo "Corregir" tiene un test que falla antes del fix y pasa después
-- [ ] Cada hallazgo "Rechazar" tiene evidencia reproducible, no solo argumentos
-- [ ] Los "Pendientes que no son código" quedan redactados como pregunta concreta
-- [ ] Hay una respuesta al revisor lista para pegar (`docs/RESPUESTA-REVISION-<id>.md`)
+- [ ] AC-1: [manual] Todo hallazgo del comentario tiene una decisión (ninguno queda sin tratar)
+- [ ] AC-2: Cada hallazgo "Corregir" tiene un test que falla antes del fix y pasa después
+- [ ] AC-3: [manual] Cada hallazgo "Rechazar" tiene evidencia reproducible, no solo argumentos
+- [ ] AC-4: [manual] Los "Pendientes que no son código" quedan redactados como pregunta concreta
+- [ ] AC-5: [manual] Hay una respuesta al revisor lista para pegar (`docs/RESPUESTA-REVISION-<id>.md`)
 ```
