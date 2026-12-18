@@ -240,6 +240,36 @@ cambia es su tamaño y contenido, no si existe o no.
 
 Si tienes dudas sobre cuál tipo es, pregunta al usuario antes de asumir.
 
+### Nivel del trabajo: liviano o completo
+
+Al escribir la spec, clasifica el trabajo y anótalo en su cabecera
+(`**Nivel:** liviano|completo — motivo en una línea`):
+
+- **Completo:** migración o cambio de datos, feature grande, endpoint o
+  contrato que consume el front/mobile, seguridad (auth, permisos,
+  credenciales). `SDD-migracion` siempre es completo. **Ante duda,
+  completo**, y el usuario puede pedirlo siempre.
+- **Liviano:** cambio chico y acotado que no toca nada de lo anterior.
+
+`SDD-investigacion` no se clasifica: tiene su propio recorrido.
+
+En **liviano** cambia solo el papeleo:
+- Spec corta: título, cabecera, problema (o comportamiento actual y
+  esperado), acceptance criteria numerados y fuera de alcance.
+- Etapa 2: la arquitectura es una línea dentro del plan.
+- Etapa 9: las salidas de ponytail y `/code-review` van resumidas en el
+  CIERRE, sin archivos de log aparte.
+- Etapa 10: sin entrega al front (si cambia un contrato, no es liviano);
+  README solo si cambia algo de lo que ya documenta; `docs/PR-<id>.md` sí.
+- Etapa 11: CIERRE mínimo (trazabilidad, validación de tests y un
+  aprendizaje). Sin paso final de pruebas manuales.
+
+**Nunca se omite en ninguno de los dos niveles:** las prohibiciones y sus
+hooks, la aprobación del plan (Etapa 4), un test por AC con `trace_ac.py`
+(Etapa 6), la verificación (Etapa 7), sioma-tests (Etapa 8), las
+revisiones (Etapa 9) y las convenciones de Git. Si a mitad del trabajo
+aparece algo de la lista de "completo", pasa a completo y dilo.
+
 Si el usuario no dio el id del ticket de ClickUp, pregúntalo antes de
 escribir la spec (o confirma que no hay ticket). Con eso, propón el nombre
 de la rama según las convenciones de Git (sección de arriba) y anótalo en
@@ -317,7 +347,8 @@ Antes de darla por completa, verifica:
 
 ## Etapa 2 — Arquitectura (obligatoria antes del plan)
 
-Para features nuevas y migraciones, esto es un paso completo. Para
+En nivel liviano, la arquitectura es una línea dentro del plan (ver
+"Nivel del trabajo"). Para features nuevas y migraciones, esto es un paso completo. Para
 bugfix, tests u optimización pequeña, puede ser una sola línea
 ("no cambia la arquitectura, solo la implementación interna de X")
 — pero se declara siempre, no se omite en silencio.
@@ -873,6 +904,9 @@ No des el trabajo por cerrado hasta confirmar todo esto:
       (español, presente, ≤ 72 caracteres), y rama/título de PR según
       las convenciones de Git — sugeridos como texto, no ejecutados
 
+En nivel liviano, el CIERRE lleva solo "Tipo de trabajo" (con el nivel),
+"Trazabilidad AC → test", "Validación de tests" y un aprendizaje.
+
 Genera un archivo `docs/CIERRE-PROYECTO-<id>.md` (o
 `docs/CIERRE-INVESTIGACION-<id>.md` para spikes) con esta plantilla:
 
@@ -905,7 +939,7 @@ para cerrarse.
 
 ## Paso final — Pruebas manuales (para que el usuario las haga con calma)
 
-Este paso NO bloquea el cierre — el proyecto ya está cerrado (Etapa 11
+Solo en nivel completo. Este paso NO bloquea el cierre — el proyecto ya está cerrado (Etapa 11
 completa) cuando llegas aquí. Es el último entregable, para que el
 usuario verifique con sus propios ojos, a su propio ritmo, lo que los
 tests automáticos no pueden probar (LLMs externos, servicios de
@@ -977,7 +1011,7 @@ Adapta el contenido según el tipo:
 ## Checklist resumen (etapas aplicables según el tipo)
 
 - [ ] 0. Requisitos revisados (plugins sioma y ponytail, gh) y aprendizajes del proyecto anterior (si existen)
-- [ ] 1. Spec completa y aprobada (plantilla correcta según el tipo)
+- [ ] 1. Spec completa y aprobada (plantilla correcta según el tipo), con su nivel: liviano o completo
 - [ ] 2. Arquitectura/enfoque definido, sin sobreingeniería
 - [ ] 3. Plan propuesto, sin implementar todavía
 - [ ] 4. Aprobación explícita del usuario
@@ -988,4 +1022,4 @@ Adapta el contenido según el tipo:
 - [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/`
 - [ ] 10. Documentación (README o documento de hallazgos) generada y pasa la prueba de fuego, más docs/PR-<id>.md generado (salvo SDD-investigacion); si el trabajo tocó endpoints HTTP, Swagger revisado y sin schemas opacos; si cambió un contrato que consume el front/mobile, entrega al front generada (página compartible o `docs/ENTREGA-FRONT-<id>.md`) con su link en el PR y en el CIERRE
 - [ ] 11. Checkpoint con aprendizajes documentado, incluye `/ponytail-debt` corrido (salvo SDD-investigacion)
-- [ ] Paso final. docs/PRUEBAS-MANUALES-<id>.md generado (no bloquea el cierre, es para verificar con calma después)
+- [ ] Paso final (solo nivel completo). docs/PRUEBAS-MANUALES-<id>.md generado (no bloquea el cierre, es para verificar con calma después)

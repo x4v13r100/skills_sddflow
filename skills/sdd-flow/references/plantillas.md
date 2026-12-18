@@ -7,6 +7,10 @@ Los criterios de aceptación van numerados (`AC-1`, `AC-2`…): cada test cita e
 ninguno quede sin test. Marca `[manual]` solo lo que no se puede probar con un test (revisión, rollback, un
 documento); se verifica en el cierre. `SDD-investigacion` no lleva tests ni pasa por `trace_ac.py`.
 
+Toda spec lleva bajo el ticket la línea `**Nivel:** liviano|completo — motivo` (ver "Nivel del trabajo" en `SKILL.md`).
+En nivel liviano, la spec se queda con título, cabecera, problema (o comportamiento actual y esperado), acceptance
+criteria y fuera de alcance; el resto de las secciones se omite.
+
 ## SDD-agregar (Feature nueva)
 
 Guarda como `docs/specs/SPEC-<id>.md`
@@ -15,6 +19,7 @@ Guarda como `docs/specs/SPEC-<id>.md`
 # SDD-agregar: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Problema
 [¿Qué necesidad real resuelve esto? 1-3 líneas, sin tecnología todavía.]
