@@ -15,7 +15,7 @@ SQL_CLIENTE = r"\b(?:mysql|mariadb|psql|sqlite3|sqlcmd|bq|clickhouse-client|duck
 SQL_MUTANTE = r"\b(?:insert\s+into|update\s+\S+\s+set|delete\s+from|drop\s+(?:table|database|schema|index|view)|alter\s+table|truncate)\b"
 
 COMANDOS = [
-    (GIT + r"commit(?![\w-])", "git commit: el flujo solo hace commit cuando lo pides en ese mensaje"),
+    (GIT + r"commit(?![\w-])", "git commit: confirma que pediste este commit"),
     (GIT + r"push(?![\w-])", "git push: cada push se confirma por separado y nunca a master"),
     (GIT + r"reset\s+(?:\S+\s+)*--hard\b", "git reset --hard descarta cambios"),
     (r"\bgit\b[^|;&]*\s--force(?:-with-lease)?\b", "git --force reescribe historia o pisa archivos"),

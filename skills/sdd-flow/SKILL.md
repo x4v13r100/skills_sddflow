@@ -2,12 +2,6 @@
 name: sdd-flow
 description: >-
   Aplica Spec-Driven Development (SDD) en proyectos de código. Se activa SOLO cuando el mensaje del usuario empieza explícitamente con uno de estos prefijos, "SDD-agregar", "SDD-bug", "SDD-refactor", "SDD-migracion", "SDD-optimizacion", "SDD-tests", "SDD-investigacion" o "SDD-revision" (mayúsculas/minúsculas indistinto). NO se activa por palabras sueltas como "agregar", "arreglar", "optimizar" o "migrar" sin ese prefijo — esas palabras solas activan comportamiento normal, no el flujo SDD. Cuando se activa, exige leer/crear la spec correspondiente al tipo de trabajo, definir arquitectura simple, proponer un plan sin implementar, esperar aprobación, y después verificar con tests, validar esos tests con la skill de tests de Sioma, aplicar las convenciones de Git del equipo, revisión anti-sobreingeniería, documentación y checkpoint antes de dar el trabajo por cerrado.
-hooks:
-  PreToolUse:
-    - matcher: "Bash|PowerShell|Read|Grep"
-      hooks:
-        - type: command
-          command: 'python3 "${CLAUDE_PLUGIN_ROOT}/skills/sdd-flow/scripts/guardia.py" 2>/dev/null || python "${CLAUDE_PLUGIN_ROOT}/skills/sdd-flow/scripts/guardia.py" 2>/dev/null || true'
 ---
 
 # SDD Flow
@@ -46,8 +40,9 @@ el usuario tenga prisa, ni aunque parezcan "un detalle menor" dentro
 de una etapa aprobada. Si alguna bloquea seguir, detente y pregunta
 explícitamente — no la saltees ni la reinterpretes.
 
-**Reforzadas por hooks.** Desde que se activa la skill, un hook
-(`scripts/guardia.py`) pide confirmación antes de `git commit`, `git push`,
+**Reforzadas por hooks.** Con el plugin instalado, un hook del plugin
+(`scripts/guardia.py`, también dentro de los subagentes) pide
+confirmación antes de `git commit`, `git push`,
 `git reset --hard`, `--force`, `--no-verify`, borrados recursivos, SQL que
 modifica datos por un cliente de BD y lectura de `.env`, secretos o llaves.
 Es una red para los casos comunes, no una garantía: no ve alias de git,
@@ -133,6 +128,10 @@ modo respaldo y cómo instalarlo (`sioma`: `claude plugin marketplace add
 Sioma-app/sioma-claude-plugins` y `claude plugin install sioma@sioma`);
 luego sigue, no bloquees.
 
+**Estado de git.** Corre `git branch --show-current` y `git branch -a`
+antes de nombrar ramas: la rama actual y la principal (`master`, `main` o
+`desarrollo`) salen de esa salida, nunca de suponerlas ni del estándar.
+
 **Continuidad.** Antes de empezar, busca si existe algún `docs/CHECKLIST-PROYECTO-*.md` o
 `docs/CIERRE-PROYECTO-*.md` de un proyecto anterior en este repo o en
 repos hermanos referenciados. Si existe:
@@ -197,8 +196,8 @@ aparece algo de la lista de "completo", pasa a completo y dilo.
 
 Si el usuario no dio el id del ticket de ClickUp, pregúntalo antes de
 escribir la spec (o confirma que no hay ticket). Con eso, propón el nombre
-de la rama según las convenciones de Git (sección de arriba) y anótalo en
-la cabecera de la spec.
+de la rama según las convenciones de Git y anótalo en la cabecera de la
+spec, con la rama principal y la actual que viste en la Etapa 0.
 
 **Para `SDD-revision`**, lee antes `references/revision.md`: cómo traer el
 comentario con `gh`, verificar cada hallazgo tú mismo y el cuestionario de
@@ -255,6 +254,11 @@ No pases a proponer un plan sin antes definir la arquitectura explícita:
    ya definida en la Etapa 2. Cada paso es un cambio que se puede commitear
    solo (un commit, un cambio): anota junto a cada uno su mensaje de commit
    en formato `tipo(ámbito): descripción`
+
+Para `SDD-bug` (y cada "Corregir" de `SDD-revision`): el plan escribe
+primero el test que reproduce el bug y lo corre para verlo fallar, antes de
+tocar código; la salida en rojo va al CIERRE. El test y el arreglo van en
+el mismo commit, para no dejar en la historia un commit con tests en rojo.
 
 Para `SDD-investigacion`: el "plan" es el método de investigación
 (qué se va a probar, en qué orden, cómo se compara), no un plan de

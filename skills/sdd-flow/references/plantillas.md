@@ -101,7 +101,7 @@ Guarda como `docs/specs/SPEC-BUGFIX-<id>.md`
 - [Qué NO se va a tocar aunque se vea relacionado]
 
 ## Test de regresión
-- [ ] Existe un test que reproduce el bug ANTES del fix (debe fallar)
+- [ ] Existe un test que reproduce el bug ANTES del fix (debe fallar); su salida en rojo va al CIERRE
 - [ ] Ese mismo test pasa DESPUÉS del fix
 - [ ] Los tests existentes que ya pasaban siguen pasando
 

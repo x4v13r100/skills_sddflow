@@ -91,7 +91,7 @@ Adapta el contenido según el tipo:
 - [ ] 3. Plan propuesto, sin implementar todavía
 - [ ] 4. Aprobación explícita del usuario
 - [ ] 5. Implementación limitada a lo aprobado (guardrail de alcance respetado)
-- [ ] 6. Tests/mediciones según corresponda al tipo; `trace_ac.py` sale con 0 (cada AC con su test)
+- [ ] 6. Tests/mediciones según corresponda al tipo; `trace_ac.py` sale con 0 (cada AC con su test); en SDD-bug, salida en rojo del test antes del arreglo
 - [ ] 7. Todo pasa, verificado que no se debilitó ningún test
 - [ ] 8. Tests validados con la skill `sioma:tests` (o `sioma-tests` si no está el plugin; auditoría + mutación), resultado anotado para el cierre (salvo SDD-investigacion)
 - [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo, en paralelo con la auditoría de la Etapa 8 (subagentes de solo lectura) — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/` (en nivel liviano, resumidos en el CIERRE)

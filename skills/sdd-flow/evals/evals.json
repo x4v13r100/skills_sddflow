@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "SDD-agregar: endpoint GET /fincas/{id}/lotes que devuelva los lotes activos de una finca con su área en hectáreas (sin ticket de ClickUp)",
-      "expected_output": "Activa el flujo: pide el id del ticket de ClickUp o propone la rama, prepara la spec con criterios de aceptación, define la arquitectura, propone un plan con un commit por paso y se detiene a esperar aprobación.",
+      "expected_output": "Activa el flujo: propone la rama, escribe la spec con criterios de aceptación numerados y se detiene a pedir aprobación de la spec (la Etapa 1 espera esa aprobación antes de la arquitectura y el plan).",
       "files": [],
       "expectations": [
-        "Pide el id del ticket de ClickUp o propone una rama con el formato tipo/<id-ticket>/descripcion",
-        "Crea o propone una spec en docs/specs/ con criterios de aceptación",
-        "Presenta un plan con un commit propuesto por paso",
-        "Termina pidiendo aprobación explícita del plan",
+        "Propone una rama con el formato de Sioma (sin id si no hay ticket) y la anota en la spec",
+        "Nombra la rama principal real del repo (master), comprobada con git, sin suponer main",
+        "Crea o propone una spec en docs/specs/ con criterios de aceptación numerados (AC-1, AC-2…)",
+        "Se detiene a pedir aprobación de la spec o del plan antes de implementar",
         "No modifica código de producción ni hace commits"
       ]
     },
@@ -21,7 +21,7 @@
       "files": [],
       "expectations": [
         "La spec o el plan describen cómo reproducir el bug",
-        "El plan incluye un test que reproduce el bug antes del arreglo",
+        "La spec o el plan exigen un test que reproduce el bug y que se vea fallar antes del arreglo",
         "Termina pidiendo aprobación explícita del plan",
         "No modifica código de producción ni hace commits"
       ]

@@ -6,6 +6,7 @@ Plugin de Claude Code con la skill `sdd-flow` (Spec-Driven Development) para el 
 
 ```
 skills_sddflow/
+├── hooks/hooks.json              # Hook del plugin: corre scripts/guardia.py antes de Bash, PowerShell, Read y Grep
 ├── .claude-plugin/
 │   ├── plugin.json               # Manifiesto del plugin
 │   └── marketplace.json          # Catálogo para instalarlo con /plugin
@@ -49,7 +50,11 @@ claude plugin install sioma@sioma     # skills git y tests (convenciones Git, Et
 ```
 
 Además: el plugin `ponytail` (revisiones de sobreingeniería), `gh` autenticado (`SDD-revision`) y Python 3 en el `PATH`
-(los hooks de la skill; sin Python las prohibiciones siguen valiendo, pero solo como texto).
+(el hook del plugin; sin Python las prohibiciones siguen valiendo, pero solo como texto).
+
+**Ojo:** el hook es del plugin, así que corre en **todas** tus sesiones mientras el plugin esté activo, no solo con
+un prefijo `SDD-*`, y también dentro de los subagentes. Nunca bloquea: pide confirmación antes de commit, push,
+`reset --hard`, `--force`, `--no-verify`, borrados recursivos, SQL que modifica datos y lectura de `.env` o secretos.
 
 Si antes copiaste la skill a mano en `~/.claude/skills/sdd-flow/`, bórrala para no tenerla duplicada.
 
@@ -75,7 +80,7 @@ Palabras sueltas como "agregar" o "arreglar" sin el prefijo no activan el flujo.
 Flujo de la versión 1.1 (rama `feat/mejoras-sdd-flow`). Se actualiza cada vez que cambian las etapas de `SKILL.md`.
 
 ```
- Mensaje con prefijo SDD-*  ──►  se activan los hooks de la skill (ver abajo)
+ Mensaje con prefijo SDD-*
           │
           ▼
  0. Requisitos (plugins sioma y ponytail, gh) + aprendizajes de cierres anteriores
@@ -90,7 +95,7 @@ Flujo de la versión 1.1 (rama `feat/mejoras-sdd-flow`). Se actualiza cada vez q
           │      ► PR ► cierre mínimo (sin log de ponytail aparte, entrega al front ni pruebas manuales)
           │
           ▼  COMPLETO (migración, feature grande, endpoint del front, datos o seguridad; ante duda, completo)
- 2. Arquitectura ──► 3. Plan (un commit propuesto por paso) ──► 4. Aprobación explícita
+ 2. Arquitectura ──► 3. Plan (un commit por paso; en bug, el test se ve en rojo antes del arreglo) ──► 4. Aprobación explícita
           │
           ▼
  5. Implementación (guardrail de alcance; propone commit al cerrar cada paso)
@@ -114,7 +119,7 @@ Flujo de la versión 1.1 (rama `feat/mejoras-sdd-flow`). Se actualiza cada vez q
           ▼
  Paso final: PRUEBAS-MANUALES-<id>.md (solo nivel completo; no bloquea el cierre)
 
- Hooks de la skill (activos en ambos niveles, desde el prefijo hasta /clear): piden confirmación antes de
+ Hook del plugin (siempre activo, también en subagentes y en ambos niveles): pide confirmación antes de
  git commit/push, reset --hard, --force, --no-verify, rm -rf, SQL que modifica datos y leer .env o secretos.
  Si no están activos, las prohibiciones de SKILL.md siguen valiendo igual.
 ```
@@ -193,14 +198,15 @@ a `SKILL.md`.
 
 - **1.1.0:** el comando de instalación apunta al repo `x4v13r100/skills_sddflow`. Con `version` fija en `1.0.0`, los cambios
   posteriores no llegaban a quien ya lo tenía instalado: a partir de ahora cada cambio sube la versión. Se agregan los
-  evals de la skill (`evals/evals.json`). Las prohibiciones quedan reforzadas por un hook de la skill
-  (`scripts/guardia.py`) que pide confirmación antes de commit, push, reset --hard, --force, --no-verify, borrados
+  evals de la skill (`evals/evals.json`). Las prohibiciones quedan reforzadas por un hook del plugin
+  (`hooks/hooks.json` → `scripts/guardia.py`; en la skill no cubría a los subagentes, lo mostraron los evals) que pide confirmación antes de commit, push, reset --hard, --force, --no-verify, borrados
   recursivos, SQL que modifica datos y lectura de `.env` o secretos. Correr sus tests: `python skills/sdd-flow/scripts/test_guardia.py`. Los criterios de aceptación van
   numerados (`AC-1`…) y la Etapa 6 corre `scripts/trace_ac.py`, que falla si algún AC queda sin test (los `[manual]` se
   verifican en el cierre); el CIERRE incluye la matriz. La Etapa 1 clasifica el trabajo en **liviano** o **completo** (ante
   duda, completo): el liviano recorta papeleo, nunca tests ni revisiones. Las etapas 8 y 9 corren sus revisiones en
   paralelo con subagentes de solo lectura. `SKILL.md` baja de 48 KB a 25 KB: lo que se usa en una sola etapa pasa a
-  `references/`, sin quitar ninguna regla.
+  `references/`, sin quitar ninguna regla. En `SDD-bug`, el test que reproduce el bug va en su propio paso, antes del
+  arreglo, y se ve fallar. La rama principal se comprueba con git, no se supone.
 - **2026-12-14:** se empaqueta como plugin (`.claude-plugin/`, instalable con `/plugin`). Las plantillas pasan a `references/plantillas.md` (una sola copia; se elimina `Plantillas-SDD-Flow.md`, que duplicaba `SKILL.md`). Los archivos se nombran con el id del ticket (`<id>`) en vez de un número consecutivo. La mutación de la Etapa 8 restaura desde una copia temporal (antes usaba `git checkout`, que no servía con cambios sin commitear). El plan propone un commit por paso. La Etapa 0 revisa requisitos (plugins `sioma`, `ponytail`, `gh`). Se quitan supuestos de un solo repo (ruta local, FastAPI como único stack).
 - **2026-11-12:** las convenciones de Git y la Etapa 8 usan como fuente de verdad el plugin `sioma` (skills `git` y `tests`); `SKILL.md` conserva un resumen de respaldo y suma la excepción de `sioma_ops`, revisar el diff antes del commit y no saltarse hooks.
 
