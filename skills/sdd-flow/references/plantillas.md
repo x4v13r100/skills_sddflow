@@ -335,5 +335,5 @@ Guarda como `docs/specs/SPEC-REVISION-<id>.md`
 - [ ] AC-2: Cada hallazgo "Corregir" tiene un test que falla antes del fix y pasa después
 - [ ] AC-3: [manual] Cada hallazgo "Rechazar" tiene evidencia reproducible, no solo argumentos
 - [ ] AC-4: [manual] Los "Pendientes que no son código" quedan redactados como pregunta concreta
-- [ ] AC-5: [manual] Hay una respuesta al revisor lista para pegar (`docs/RESPUESTA-REVISION-<id>.md`)
+- [ ] AC-5: [manual] Hay una respuesta al revisor lista para pegar (`docs/prs/RESPUESTA-REVISION-<id>.md`)
 ```

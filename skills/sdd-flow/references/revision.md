@@ -44,8 +44,8 @@ Referencia de `SKILL.md` (sdd-flow). Las prohibiciones de `SKILL.md` aplican sie
 
 ## Respuesta al revisor
 
-El PR ya existe, así que NO generes `docs/PR-<id>.md`. En su lugar genera
-`docs/RESPUESTA-REVISION-<id>.md` con el mensaje listo para pegar como
+El PR ya existe, así que NO generes `docs/prs/PR-<id>.md`. En su lugar genera
+`docs/prs/RESPUESTA-REVISION-<id>.md` con el mensaje listo para pegar como
 respuesta al comentario: por cada hallazgo, qué se hizo (con el commit o
 el test), por qué se rechaza (con la evidencia) o qué decisión falta y de
 quién. **No publiques la respuesta tú**: comentar en un PR es una acción

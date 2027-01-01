@@ -28,7 +28,7 @@ Que la revisión cubra, como mínimo: nombre con la regla de negocio,
 
 ## Sección para el CIERRE
 
-Guarda el resultado: se incluye en `docs/CIERRE-PROYECTO-<id>.md`
+Guarda el resultado: se incluye en `docs/closed/CIERRE-PROYECTO-<id>.md`
    (Etapa 11) con esta sección:
 
 ```markdown

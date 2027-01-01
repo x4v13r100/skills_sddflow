@@ -79,10 +79,29 @@ reglas valen igual, tal como están escritas.
    tenga permisos. Y pregunta antes de empujar una rama, abrir un PR o
    integrarlo — cada una de esas acciones se confirma por separado.
 
+## Dónde va cada documento (todos los proyectos)
+
+Nada queda suelto en la raíz de `docs/`. Crea cada carpeta solo cuando haya
+algo que guardar en ella:
+
+| Carpeta | Qué va |
+|---|---|
+| `docs/specs/` | `SPEC-*.md` y `ARQUITECTURA-PLAN-*.md` |
+| `docs/adr/` | decisiones de arquitectura: `NNN-titulo-corto.md` |
+| `docs/prs/` | `PR-*.md`, `RESPUESTA-REVISION-*.md`, `ENTREGA-FRONT-*.md` |
+| `docs/testings/` | `PRUEBAS-MANUALES-*.md` |
+| `docs/closed/` | `CIERRE-*.md` y `CHECKLIST-PROYECTO-*.md` |
+| `docs/logs/` | logs de ponytail y `/code-review` |
+| `docs/investigaciones/` | `INVESTIGACION-*.md` |
+
+Si un repo ya tiene otro orden en `docs/`, respétalo y avisa; no muevas
+documentos existentes sin que el usuario lo pida. Si los mueves, actualiza
+los enlaces que apunten a ellos.
+
 ## Convenciones de Git y GitHub (equipo Sioma)
 
 Aplican a todo nombre de rama, commit y PR que generes o sugieras en
-cualquier etapa (spec, plan, `docs/PR-<id>.md`, commit sugerido del cierre).
+cualquier etapa (spec, plan, `docs/prs/PR-<id>.md`, commit sugerido del cierre).
 Si un repo define algo distinto en su `CONTRIBUTING.md` o `CLAUDE.md`,
 avisa del choque y pregunta cuál aplicar; no elijas en silencio.
 
@@ -132,9 +151,9 @@ luego sigue, no bloquees.
 antes de nombrar ramas: la rama actual y la principal (`master`, `main` o
 `desarrollo`) salen de esa salida, nunca de suponerlas ni del estándar.
 
-**Continuidad.** Antes de empezar, busca si existe algún `docs/CHECKLIST-PROYECTO-*.md` o
-`docs/CIERRE-PROYECTO-*.md` de un proyecto anterior en este repo o en
-repos hermanos referenciados. Si existe:
+**Continuidad.** Antes de empezar, busca si existe algún `docs/closed/CHECKLIST-PROYECTO-*.md` o
+`docs/closed/CIERRE-PROYECTO-*.md` de un proyecto anterior en este repo o en
+repos hermanos referenciados (en repos viejos pueden estar sueltos en `docs/`). Si existe:
 
 - Lee la sección "Aprendizajes" del cierre anterior
 - Menciona brevemente al usuario qué aprendizajes previos vas a tener en
@@ -185,7 +204,7 @@ En **liviano** cambia solo el papeleo:
 - Etapa 9: ponytail y `/code-review` se resumen en la sección
   "Revisiones" del CIERRE, sin archivos en `docs/logs/`.
 - Etapa 10: sin entrega al front (si cambia un contrato, no es liviano);
-  README solo si cambia algo de lo que ya documenta; `docs/PR-<id>.md` sí.
+  README solo si cambia algo de lo que ya documenta; `docs/prs/PR-<id>.md` sí.
 - Etapa 11: CIERRE mínimo (ver Etapa 11). Sin pruebas manuales.
 
 **Nunca se omite en ninguno de los dos niveles:** las prohibiciones y sus
@@ -457,12 +476,12 @@ Si cambia un contrato que consume el front o mobile (solo nivel completo),
 genera la **entrega al front** según `references/documentacion.md`; si no hay
 contrato nuevo, dilo en una línea en el cierre.
 
-**PR o respuesta al revisor.** `SDD-revision`: no generes `docs/PR-<id>.md`; genera
-`docs/RESPUESTA-REVISION-<id>.md` según `references/revision.md`. **No la
+**PR o respuesta al revisor.** `SDD-revision`: no generes `docs/prs/PR-<id>.md`; genera
+`docs/prs/RESPUESTA-REVISION-<id>.md` según `references/revision.md`. **No la
 publiques tú.**
 
 Al cerrar cualquier tipo de trabajo (salvo `SDD-investigacion` y
-`SDD-revision`), genera `docs/PR-<id>.md` con la plantilla de
+`SDD-revision`), genera `docs/prs/PR-<id>.md` con la plantilla de
 `references/documentacion.md`: título en formato de commit, nunca el nombre de la
 rama.
 
@@ -485,7 +504,7 @@ En nivel liviano, el CIERRE lleva solo "Tipo de trabajo" (con el nivel),
 "Trazabilidad AC → test", "Validación de tests", "Revisiones" (resumen de
 ponytail, `/code-review` y `/ponytail-debt`) y un aprendizaje.
 
-Genera `docs/CIERRE-PROYECTO-<id>.md` (o `docs/CIERRE-INVESTIGACION-<id>.md`
+Genera `docs/closed/CIERRE-PROYECTO-<id>.md` (o `docs/closed/CIERRE-INVESTIGACION-<id>.md`
 para spikes) con la plantilla de `references/cierre.md`.
 
 Solo después de esto, confirma al usuario que el trabajo está listo
@@ -498,7 +517,7 @@ completa). Es para que el usuario verifique a su ritmo lo que los tests
 automáticos no pueden probar (LLMs externos, servicios de terceros,
 timing real, hardware).
 
-Genera `docs/PRUEBAS-MANUALES-<id>.md` con la plantilla y las reglas por
+Genera `docs/testings/PRUEBAS-MANUALES-<id>.md` con la plantilla y las reglas por
 tipo de `references/cierre.md`: solo los pasos que de verdad hacen falta (lo que
 quedó mockeado o sin cubrir), nunca genéricos.
 

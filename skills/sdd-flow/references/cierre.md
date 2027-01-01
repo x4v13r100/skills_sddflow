@@ -2,8 +2,8 @@
 
 Referencia de `SKILL.md` (sdd-flow). Las prohibiciones de `SKILL.md` aplican siempre.
 
-Genera un archivo `docs/CIERRE-PROYECTO-<id>.md` (o
-`docs/CIERRE-INVESTIGACION-<id>.md` para spikes) con esta plantilla:
+Genera un archivo `docs/closed/CIERRE-PROYECTO-<id>.md` (o
+`docs/closed/CIERRE-INVESTIGACION-<id>.md` para spikes) con esta plantilla:
 
 ```markdown
 # Cierre [Proyecto/Investigación] <id>
@@ -33,7 +33,7 @@ Qué aprendí sobre la tecnología:
 Qué haría distinto la próxima vez:
 ```
 
-Genera `docs/PRUEBAS-MANUALES-<id>.md` con este formato:
+Genera `docs/testings/PRUEBAS-MANUALES-<id>.md` con este formato:
 
 ```markdown
 # Pruebas Manuales — [nombre del proyecto/trabajo]
@@ -95,6 +95,6 @@ Adapta el contenido según el tipo:
 - [ ] 7. Todo pasa, verificado que no se debilitó ningún test
 - [ ] 8. Tests validados con la skill `sioma:tests` (o `sioma-tests` si no está el plugin; auditoría + mutación), resultado anotado para el cierre (salvo SDD-investigacion)
 - [ ] 9. Ponytail (complejidad) + `/code-review` (bugs) corridos según el tipo, en paralelo con la auditoría de la Etapa 8 (subagentes de solo lectura) — ponytail logueado en español, code-review con su propio reporte, ambos en `docs/logs/` (en nivel liviano, resumidos en el CIERRE)
-- [ ] 10. Documentación (README o documento de hallazgos) generada y pasa la prueba de fuego, más docs/PR-<id>.md generado (salvo SDD-investigacion); si el trabajo tocó endpoints HTTP, Swagger revisado y sin schemas opacos; si cambió un contrato que consume el front/mobile, entrega al front generada (página compartible o `docs/ENTREGA-FRONT-<id>.md`) con su link en el PR y en el CIERRE
+- [ ] 10. Documentación (README o documento de hallazgos) generada y pasa la prueba de fuego, más docs/prs/PR-<id>.md generado (salvo SDD-investigacion); si el trabajo tocó endpoints HTTP, Swagger revisado y sin schemas opacos; si cambió un contrato que consume el front/mobile, entrega al front generada (página compartible o `docs/prs/ENTREGA-FRONT-<id>.md`) con su link en el PR y en el CIERRE
 - [ ] 11. Checkpoint con aprendizajes documentado, incluye `/ponytail-debt` corrido (salvo SDD-investigacion)
-- [ ] Paso final (solo nivel completo). docs/PRUEBAS-MANUALES-<id>.md generado (no bloquea el cierre, es para verificar con calma después)
+- [ ] Paso final (solo nivel completo). docs/testings/PRUEBAS-MANUALES-<id>.md generado (no bloquea el cierre, es para verificar con calma después)

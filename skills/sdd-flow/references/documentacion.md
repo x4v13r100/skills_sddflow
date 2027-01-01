@@ -44,7 +44,7 @@ generarlo, pero el usuario lo revisa antes de compartirlo.
 **Formato:** una página publicada con la herramienta Artifact (privada por
 defecto: avisa al usuario que debe compartirla desde el menú Share para que
 el front pueda abrirla). Si el usuario prefiere un archivo, un `.md` en
-`docs/ENTREGA-FRONT-<id>.md`. Se escribe para quien no vio la conversación y
+`docs/prs/ENTREGA-FRONT-<id>.md`. Se escribe para quien no vio la conversación y
 no usa nombres de funciones internas.
 
 **Contenido mínimo (en este orden):**
@@ -76,11 +76,11 @@ tarde.
 Deja el link (o la ruta del archivo) en "Evidencia" del PR y en
 el `CIERRE`.
 
-### Descripción del PR (`docs/PR-<id>.md`)
+### Descripción del PR (`docs/prs/PR-<id>.md`)
 
 Al cerrar cualquier tipo de trabajo (salvo `SDD-investigacion` y
 `SDD-revision`), genera
-además un archivo `docs/PR-<id>.md` con la descripción lista para copiar
+además un archivo `docs/prs/PR-<id>.md` con la descripción lista para copiar
 a un pull request real (GitHub, GitLab, Azure DevOps, etc.):
 
 El título del PR va en formato de commit (`tipo(ámbito): descripción`,
