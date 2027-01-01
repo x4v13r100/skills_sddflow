@@ -1,6 +1,39 @@
 # Plantillas de spec (según el tipo de trabajo)
 
-Usa solo la sección del prefijo activo. Reglas de título y nombre de archivo: ver Etapa 1 de `SKILL.md`.
+Usa solo la sección del prefijo activo.
+
+## Regla de título y nombre de archivo (todas las plantillas)
+
+**Regla de título (obligatoria, sin excepción):** el título (`#`) de todo
+archivo de spec SIEMPRE es un comando `SDD-<tipo>: <pedido>`, nunca un
+nombre inventado. El identificador va en el nombre del archivo, no en el
+título.
+
+**`<id>` en nombres de archivo (spec, PR, cierre, pruebas manuales,
+respuesta a revisión):** es el id del ticket de ClickUp
+(`SPEC-BUGFIX-86bcx9h4p.md`); sin ticket, la descripción corta de la rama
+(`SPEC-BUGFIX-timeout-llamadas-noti.md`). Nunca un número consecutivo: dos
+devs en ramas paralelas generarían el mismo nombre.
+- Si el usuario escribió el prefijo, el título es su mensaje tal cual, sin
+  editar.
+- Si pidió la spec de otra forma (sin prefijo, en varios mensajes, o con
+  "haz una spec de..."), construye el título eligiendo el prefijo correcto
+  según el tipo de trabajo y resumiendo el pedido real en una sola línea.
+  Nunca dejes el placeholder ni uses un nombre genérico.
+- El título sirve como comando exacto para re-disparar o retomar esa spec
+  después, así que debe quedar completo y accionable, no un fragmento.
+
+Ej. con prefijo literal: `# SDD-agregar: quiero agregar un endpoint que
+permita marcar varias tareas como completadas a la vez`.
+
+Los criterios de aceptación van numerados (`AC-1`, `AC-2`…): cada test cita el suyo en el nombre o en un marker
+(`test_ac3_rechaza_fecha_invalida`, `@pytest.mark.ac("AC-3")`, `it("AC-3 ...")`), y `scripts/trace_ac.py` comprueba que
+ninguno quede sin test. Marca `[manual]` solo lo que no se puede probar con un test (revisión, rollback, un
+documento); se verifica en el cierre. `SDD-investigacion` no lleva tests ni pasa por `trace_ac.py`.
+
+Toda spec (salvo `SDD-investigacion`) lleva bajo el ticket la línea `**Nivel:** liviano|completo — motivo` (ver "Nivel del trabajo" en `SKILL.md`).
+En nivel liviano, la spec se queda con título, cabecera, problema (o comportamiento actual y esperado), acceptance
+criteria y fuera de alcance; el resto de las secciones se omite.
 
 ## SDD-agregar (Feature nueva)
 
@@ -10,6 +43,7 @@ Guarda como `docs/specs/SPEC-<id>.md`
 # SDD-agregar: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Problema
 [¿Qué necesidad real resuelve esto? 1-3 líneas, sin tecnología todavía.]
@@ -37,7 +71,7 @@ Guarda como `docs/specs/SPEC-<id>.md`
 - [Qué validar, qué NO exponer]
 
 ## Acceptance Criteria
-- [ ] [Cada criterio debe poder convertirse directamente en un test]
+- [ ] AC-1: [Cada criterio debe poder convertirse directamente en un test]
 ```
 
 ## SDD-bug (Bugfix)
@@ -48,6 +82,7 @@ Guarda como `docs/specs/SPEC-BUGFIX-<id>.md`
 # SDD-bug: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Comportamiento actual (el bug)
 [Qué está pasando que no debería. Input exacto → output incorrecto observado.]
@@ -66,13 +101,13 @@ Guarda como `docs/specs/SPEC-BUGFIX-<id>.md`
 - [Qué NO se va a tocar aunque se vea relacionado]
 
 ## Test de regresión
-- [ ] Existe un test que reproduce el bug ANTES del fix (debe fallar)
+- [ ] Existe un test que reproduce el bug ANTES del fix (debe fallar); su salida en rojo va al CIERRE
 - [ ] Ese mismo test pasa DESPUÉS del fix
 - [ ] Los tests existentes que ya pasaban siguen pasando
 
 ## Acceptance Criteria
-- [ ] [Input específico] → [output correcto esperado]
-- [ ] No se modificó código fuera del alcance declarado
+- [ ] AC-1: [Input específico] → [output correcto esperado]
+- [ ] AC-2: [manual] No se modificó código fuera del alcance declarado
 ```
 
 ## SDD-refactor
@@ -83,6 +118,7 @@ Guarda como `docs/specs/SPEC-REFACTOR-<id>.md`
 # SDD-refactor: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Motivo
 [Por qué hace falta, no "porque sí".]
@@ -102,10 +138,10 @@ Guarda como `docs/specs/SPEC-REFACTOR-<id>.md`
   caracterización antes de refactorizar.]
 
 ## Acceptance Criteria
-- [ ] Todos los tests que pasaban ANTES siguen pasando DESPUÉS, sin
+- [ ] AC-1: Todos los tests que pasaban ANTES siguen pasando DESPUÉS, sin
       modificarlos
-- [ ] El comportamiento observable es idéntico antes y después
-- [ ] Ponytail Review confirma reducción de complejidad/duplicación
+- [ ] AC-2: El comportamiento observable es idéntico antes y después
+- [ ] AC-3: [manual] Ponytail Review confirma reducción de complejidad/duplicación
 ```
 
 ## SDD-migracion
@@ -116,6 +152,7 @@ Guarda como `docs/specs/SPEC-MIGRACION-<id>.md`
 # SDD-migracion: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Motivo
 [Por qué hace falta el cambio de esquema/datos.]
@@ -147,9 +184,9 @@ ejecución en transacción, etc.)]
 - [Qué no se toca en esta migración]
 
 ## Acceptance Criteria
-- [ ] Los datos migrados cumplen el estado deseado descrito arriba
-- [ ] No se perdió ningún registro que no debía perderse
-- [ ] El rollback fue probado y funciona
+- [ ] AC-1: Los datos migrados cumplen el estado deseado descrito arriba
+- [ ] AC-2: No se perdió ningún registro que no debía perderse
+- [ ] AC-3: [manual] El rollback fue probado y funciona
 ```
 
 ## SDD-optimizacion
@@ -160,6 +197,7 @@ Guarda como `docs/specs/SPEC-OPTIMIZACION-<id>.md`
 # SDD-optimizacion: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Problema de rendimiento
 [Medición actual concreta: tiempo, cantidad de queries, uso de memoria,
@@ -182,9 +220,9 @@ etc. No "es lento" — un número.]
 cómo se va a confirmar eso.]
 
 ## Acceptance Criteria
-- [ ] La métrica objetivo se cumple (número concreto)
-- [ ] Los tests funcionales existentes siguen pasando sin modificar
-- [ ] El resultado (no solo la velocidad) es idéntico antes y después
+- [ ] AC-1: La métrica objetivo se cumple (número concreto)
+- [ ] AC-2: Los tests funcionales existentes siguen pasando sin modificar
+- [ ] AC-3: El resultado (no solo la velocidad) es idéntico antes y después
 ```
 
 ## SDD-tests
@@ -195,6 +233,7 @@ Guarda como `docs/specs/SPEC-TESTS-<id>.md`
 # SDD-tests: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Código sin cobertura
 [Qué módulo o función no tiene tests actualmente.]
@@ -215,10 +254,10 @@ esos se documentan como "comportamiento actual", no se corrigen aquí).]
   Si se encuentra un bug, se anota para un SDD-bug aparte.]
 
 ## Acceptance Criteria
-- [ ] Cada función listada en el alcance tiene al menos un test
-- [ ] Los tests documentan el comportamiento actual (no el ideal)
-- [ ] Los tests pasan contra el código sin modificar
-- [ ] Se anotaron los bugs encontrados (si los hay) como hallazgos,
+- [ ] AC-1: Cada función listada en el alcance tiene al menos un test
+- [ ] AC-2: [manual] Los tests documentan el comportamiento actual (no el ideal)
+- [ ] AC-3: Los tests pasan contra el código sin modificar
+- [ ] AC-4: [manual] Se anotaron los bugs encontrados (si los hay) como hallazgos,
       sin corregirlos en este trabajo
 ```
 
@@ -259,9 +298,9 @@ Documento en `docs/investigaciones/` con: hallazgos por opción,
 comparación según el criterio, y recomendación final.
 
 ## Acceptance Criteria
-- [ ] Cada opción fue evaluada contra el mismo criterio
-- [ ] Hay una recomendación clara, no solo una lista de pros/contras
-- [ ] La recomendación es accionable (el siguiente paso es claro)
+- [ ] AC-1: Cada opción fue evaluada contra el mismo criterio
+- [ ] AC-2: Hay una recomendación clara, no solo una lista de pros/contras
+- [ ] AC-3: La recomendación es accionable (el siguiente paso es claro)
 ```
 
 ## SDD-revision (Atender el comentario de un PR)
@@ -272,6 +311,7 @@ Guarda como `docs/specs/SPEC-REVISION-<id>.md`
 # SDD-revision: [pedido del usuario, tal cual o construido]
 
 **Ticket:** [link de ClickUp o "sin ticket" — nunca inventado] · **Rama:** `tipo/<id-ticket>/descripcion-corta`
+**Nivel:** [liviano|completo] — [motivo en una línea]
 
 ## Origen
 - PR / rama: [#N y nombre de la rama]
@@ -291,9 +331,9 @@ Guarda como `docs/specs/SPEC-REVISION-<id>.md`
 - [Hallazgos que se dejan para otro trabajo, con el motivo]
 
 ## Acceptance Criteria
-- [ ] Todo hallazgo del comentario tiene una decisión (ninguno queda sin tratar)
-- [ ] Cada hallazgo "Corregir" tiene un test que falla antes del fix y pasa después
-- [ ] Cada hallazgo "Rechazar" tiene evidencia reproducible, no solo argumentos
-- [ ] Los "Pendientes que no son código" quedan redactados como pregunta concreta
-- [ ] Hay una respuesta al revisor lista para pegar (`docs/RESPUESTA-REVISION-<id>.md`)
+- [ ] AC-1: [manual] Todo hallazgo del comentario tiene una decisión (ninguno queda sin tratar)
+- [ ] AC-2: Cada hallazgo "Corregir" tiene un test que falla antes del fix y pasa después
+- [ ] AC-3: [manual] Cada hallazgo "Rechazar" tiene evidencia reproducible, no solo argumentos
+- [ ] AC-4: [manual] Los "Pendientes que no son código" quedan redactados como pregunta concreta
+- [ ] AC-5: [manual] Hay una respuesta al revisor lista para pegar (`docs/prs/RESPUESTA-REVISION-<id>.md`)
 ```
